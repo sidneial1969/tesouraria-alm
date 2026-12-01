@@ -72,6 +72,13 @@ input[type=text]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .bank small{display:block;font-weight:400;font-size:14px;margin-top:4px;color:var(--mute)}
 .ghost.tut{background:#e3f5de;color:#14561c;border:1.5px solid #43b73e;font-weight:600}
 .ghost.tut:hover{background:#d2efca}
+.srv{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0 16px;max-width:920px}
+.srv h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;font-weight:700}
+.srv .srv-main{font-size:17px;line-height:1.45;margin:0 0 14px;color:var(--ink)}
+.srv .srv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.srv .srv-g h3{font-size:13px;margin:0 0 3px;color:var(--ink)}
+.srv .srv-g p{font-size:13px;line-height:1.45;margin:0;color:var(--mute)}
+@media (max-width:760px){.srv .srv-g{grid-template-columns:1fr;gap:12px}}
 .ghost.pick{background:#dbe8ff;color:#1d4ed8;border:1.5px solid #3b82f6;font-weight:600}
 .ghost.pick:hover{background:#c7dbff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost.pick{background:#16294a;color:#9dcbff;border-color:#4d8fe8}:root:not([data-theme="light"]) .ghost.pick:hover{background:#1e3860}}
@@ -145,7 +152,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">62</span><br>Atualizado em <span id="upd">01/12/2026 13:26</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">63</span><br>Atualizado em <span id="upd">01/12/2026 14:54</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -474,7 +481,15 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <div id="pas" class="hide">
 <div class="row" style="margin-top:0"><button type="button" class="ghost back" id="asv">← Voltar</button></div>
 <h1>Analisar pagamento de despesa com aplicação</h1>
-<p class="lead">Escolha a planilha de despesas (Excel). O módulo procura, na coluna “Nome da Conta”, as contas de aplicação (ex.: Aplicação Bradesco, Aplicação Sicredi) e confere se a “Descrição” desses lançamentos é mesmo de aplicação, resgate, investimento e afins. Lançamento de aplicação com descrição de despesa (areia, materiais, alimentos etc.) aparece como divergência.</p>
+<div class="srv" id="asrv">
+<h2>Para que serve esta análise</h2>
+<p class="srv-main">Mostra se alguma <b>despesa foi paga com dinheiro da Aplicação Bradesco ou da Aplicação Sicredi</b>.</p>
+<div class="srv-g">
+<div><h3>O que é conferido</h3><p>Nas contas de aplicação só deveriam aparecer lançamentos de aplicação, resgate, investimento e afins.</p></div>
+<div><h3>O que é apontado</h3><p>Lançamentos dessas contas cuja descrição é de despesa, como areia, materiais de construção ou gêneros alimentícios.</p></div>
+<div><h3>O que você recebe</h3><p>A lista com igreja, data, descrição e valor de cada lançamento, que pode ser baixada em Excel.</p></div>
+</div>
+</div>
 <div class="row" style="margin-top:0"><button id="aab" class="ghost tut" type="button">Como gerar o arquivo para fazer esta análise (ver passo a passo)</button></div>
 <div id="aam" class="hide" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);overflow:auto;padding:16px" role="dialog" aria-modal="true" aria-labelledby="aat">
  <div style="max-width:960px;margin:0 auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:20px">
