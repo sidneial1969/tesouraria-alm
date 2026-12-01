@@ -140,7 +140,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">58</span><br>Atualizado em <span id="upd">01/12/2026 11:53</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">59</span><br>Atualizado em <span id="upd">01/12/2026 12:24</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -1648,7 +1648,7 @@ function go(m,j){
  }
  if(m==='pdf')$('sj'+(j+1)).click();
  if(m==='ana'&&!vis('pas'))$('asb').click();
- cur={m:m,s:j};open[m]=true;draw();
+ cur={m:m,s:j};open={};open[m]=true;draw();
  $('shell').classList.remove('drawer');
  window.scrollTo(0,0);
 }
@@ -1663,7 +1663,7 @@ function draw(){
  $('sdnav').innerHTML=h;
  $('sdnav').querySelectorAll('.sdgh').forEach(function(b){b.onclick=function(){
   var g=b.dataset.g,sh=$('shell');
-  if(sh.classList.contains('min')&&innerWidth>760){sh.classList.remove('min');open[g]=true}else open[g]=!open[g];
+  var was=!!open[g],mn=sh.classList.contains('min')&&innerWidth>760;if(mn)sh.classList.remove('min');open={};open[g]=mn?true:!was;
   draw()}});
  $('sdnav').querySelectorAll('.sdit').forEach(function(b){b.onclick=function(){go(b.dataset.m,+b.dataset.s)}});
 }
