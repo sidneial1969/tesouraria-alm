@@ -145,7 +145,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">61</span><br>Atualizado em <span id="upd">01/12/2026 13:22</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">62</span><br>Atualizado em <span id="upd">01/12/2026 13:26</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -1689,7 +1689,7 @@ var cur=parseInt((document.getElementById('ver')||{}).textContent,10),box=null,b
 var ft=document.querySelector('.sdft'),cr=document.querySelector('.sdver');
 if(!cur||!ft||!cr)return;
 var st=document.createElement('style');
-st.textContent='#vnova{display:flex;flex-direction:column;gap:4px}#vnova button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:13px;font-weight:700;padding:8px 10px;border-radius:7px;cursor:pointer;border:1.5px solid #b45309;background:#f59e0b;color:#2d1a00;animation:vpulse 2.4s ease-in-out infinite}#vnova button:hover{background:#fbbf24}#vnova .vi{font-size:16px;line-height:1}#vnova small{font-size:11px;line-height:1.35;color:var(--sdmute);padding:0 2px}.shell.min #vnova .vt,.shell.min #vnova small{display:none}@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 5px rgba(245,158,11,0)}}@media (prefers-reduced-motion:reduce){#vnova button{animation:none}}@media (max-width:760px){.shell.min #vnova .vt,.shell.min #vnova small{display:revert}}';
+st.textContent='#vnova{display:flex;flex-direction:column;gap:4px}#vnova button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:12px;line-height:1.2;font-weight:700;padding:3px 10px;border-radius:6px;cursor:pointer;border:1.5px solid #b45309;background:#f59e0b;color:#2d1a00;animation:vpulse 2.4s ease-in-out infinite}#vnova button:hover{background:#fbbf24}#vnova .vi{font-size:13px;line-height:1}#vnova small{font-size:11px;line-height:1.35;color:var(--sdmute);padding:0 2px}.shell.min #vnova .vt,.shell.min #vnova small{display:none}@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 5px rgba(245,158,11,0)}}@media (prefers-reduced-motion:reduce){#vnova button{animation:none}}@media (max-width:760px){.shell.min #vnova .vt,.shell.min #vnova small{display:revert}}';
 document.head.appendChild(st);
 function show(n){
  if(!box){box=document.createElement('div');box.id='vnova';cr.insertAdjacentElement('afterend',box)}
