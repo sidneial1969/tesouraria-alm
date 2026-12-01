@@ -72,6 +72,11 @@ input[type=text]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .bank small{display:block;font-weight:400;font-size:14px;margin-top:4px;color:var(--mute)}
 .ghost.tut{background:#e3f5de;color:#14561c;border:1.5px solid #43b73e;font-weight:600}
 .ghost.tut:hover{background:#d2efca}
+.ghost.pick{background:#dbe8ff;color:#1d4ed8;border:1.5px solid #3b82f6;font-weight:600}
+.ghost.pick:hover{background:#c7dbff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost.pick{background:#16294a;color:#9dcbff;border-color:#4d8fe8}:root:not([data-theme="light"]) .ghost.pick:hover{background:#1e3860}}
+:root[data-theme="dark"] .ghost.pick{background:#16294a;color:#9dcbff;border-color:#4d8fe8}
+:root[data-theme="dark"] .ghost.pick:hover{background:#1e3860}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost.tut{background:#1d3a22;color:#c5f2bf;border-color:#43b73e}:root:not([data-theme="light"]) .ghost.tut:hover{background:#25492b}}
 :root[data-theme="dark"] .ghost.tut{background:#1d3a22;color:#c5f2bf;border-color:#43b73e}
 :root[data-theme="dark"] .ghost.tut:hover{background:#25492b}
@@ -140,7 +145,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">60</span><br>Atualizado em <span id="upd">01/12/2026 13:17</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">61</span><br>Atualizado em <span id="upd">01/12/2026 13:22</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -391,7 +396,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <p class="notes" style="margin-top:0">Ao escolher a pasta ou os arquivos, o módulo já lê os PDFs, monta o nome final e analisa a ordem e os saldos de cada igreja. Depois é só gerar os PDFs juntos.</p>
 <label class="drop" id="jd"><b>PDFs das igrejas</b><small>Arraste a pasta ou os arquivos aqui, ou clique para escolher arquivos</small><span class="fn" id="jf">Nenhum arquivo escolhido</span>
  <input type="file" id="jfi" accept=".pdf,application/pdf" multiple></label>
-<div class="row" style="margin-top:0"><button type="button" class="ghost" id="jpb">Escolher a pasta</button><input type="file" id="jpi" webkitdirectory multiple style="display:none"></div>
+<div class="row" style="margin-top:0"><button type="button" class="ghost pick" id="jpb">Escolher a pasta</button><input type="file" id="jpi" webkitdirectory multiple style="display:none"></div>
 <div id="jer" class="err hide" role="alert"></div>
 <section id="jo" class="hide" aria-live="polite">
  <div class="sum" id="jsum"></div>
@@ -415,7 +420,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
  <p class="notes" style="margin-top:4px">Para conferir PDFs prontos (os 4 relatórios num arquivo só, na ordem C, M, O, R), arraste os arquivos ou a pasta para a caixa abaixo. Funciona com Bradesco e Sicredi. Nada sai do seu computador.</p>
  <label class="drop" id="jmd"><b>PDFs já juntados</b><small>Arraste os arquivos ou a pasta aqui, ou clique para escolher arquivos</small><span class="fn" id="jmf">Nenhum arquivo escolhido</span>
   <input type="file" id="jmi" accept=".pdf,application/pdf" multiple></label>
- <div class="row" style="margin-top:0"><button type="button" class="ghost" id="jmb">Escolher a pasta</button><input type="file" id="jmp" webkitdirectory multiple style="display:none"></div>
+ <div class="row" style="margin-top:0"><button type="button" class="ghost pick" id="jmb">Escolher a pasta</button><input type="file" id="jmp" webkitdirectory multiple style="display:none"></div>
  <div id="jmer" class="err hide" role="alert"></div>
  <div id="jmprog" class="notes" style="margin-top:0"></div>
  <section id="jmr" class="hide">
