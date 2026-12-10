@@ -84,6 +84,11 @@ input[type=text]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost.pick{background:#16294a;color:#9dcbff;border-color:#4d8fe8}:root:not([data-theme="light"]) .ghost.pick:hover{background:#1e3860}}
 :root[data-theme="dark"] .ghost.pick{background:#16294a;color:#9dcbff;border-color:#4d8fe8}
 :root[data-theme="dark"] .ghost.pick:hover{background:#1e3860}
+.ghost.opt{background:#fff1d6;color:#9a5b00;border:1.5px solid #e59a1a;font-weight:600}
+.ghost.opt:hover{background:#ffe5b4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost.opt{background:#3a2a0c;color:#ffd08a;border-color:#c98a1f}:root:not([data-theme="light"]) .ghost.opt:hover{background:#4a3510}}
+:root[data-theme="dark"] .ghost.opt{background:#3a2a0c;color:#ffd08a;border-color:#c98a1f}
+:root[data-theme="dark"] .ghost.opt:hover{background:#4a3510}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost.tut{background:#1d3a22;color:#c5f2bf;border-color:#43b73e}:root:not([data-theme="light"]) .ghost.tut:hover{background:#25492b}}
 :root[data-theme="dark"] .ghost.tut{background:#1d3a22;color:#c5f2bf;border-color:#43b73e}
 :root[data-theme="dark"] .ghost.tut:hover{background:#25492b}
@@ -152,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">66</span><br>Atualizado em <span id="upd">01/12/2026 15:19</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">67</span><br>Atualizado em <span id="upd">10/12/2026 10:37</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -305,7 +310,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
  <div class="notes" id="isr" style="margin-top:4px"></div>
  <label class="lbl" for="isn">Nome do arquivo TXT</label>
  <input type="text" id="isn" autocomplete="off" spellcheck="false">
- <div class="row"><button type="button" id="isdl">Baixar TXT</button><button type="button" class="ghost" id="iscp">Copiar conteúdo</button></div>
+ <div class="row"><button type="button" id="isdl">Baixar TXT</button><button type="button" class="ghost" id="iscp">Copiar conteúdo</button><button type="button" class="ghost opt" id="isorig" title="Opcional: salva o texto exatamente como foi colado ou enviado">Baixar TXT original (opcional)</button></div>
  <div class="excl"><b>Movimentos que vão no TXT</b>
   <div class="wrap" style="margin-top:8px"><table style="min-width:760px"><thead><tr>
    <th>Data</th><th>Conta</th><th>Descrição</th><th class="n">Valor</th></tr></thead><tbody id="ist2"></tbody></table></div></div>
@@ -318,6 +323,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <li>O valor é multiplicado por 100 (sem vírgula nem ponto) e o código do banco é 748.</li>
 <li>O TXT sai separado por tabulação, com cabeçalho BankCode, BankAccountNumber, Date, Description e Value, na ordem do extrato e com quebra de linha do Windows.</li>
 <li>O nome do arquivo leva os dias marcados, no formato Sicredi_DD.MM.AAAA.txt. Com mais de um dia, as datas vêm separadas por “_”. Você pode trocar o nome antes de baixar.</li>
+<li>Opcional: o botão laranja “Baixar TXT original” salva o texto do jeito que foi colado ou enviado, sem nenhuma alteração. O nome é o mesmo do TXT, com a palavra “original” (por exemplo, Sicredi_13.11.2026 original.txt).</li>
 </ul>
 </div>
 </div>
@@ -1051,7 +1057,7 @@ im.addEventListener('click',function(){var z=im.style.maxWidth==='none';im.style
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var ROWS=[],OUT='',dls=null,SEL={};
+var ROWS=[],OUT='',ORIG='',dls=null,SEL={};
 function b2t(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(x){try{return new TextDecoder('windows-1252').decode(buf)}catch(y){var u=new Uint8Array(buf),s='',i;for(i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return s}}}
 function s2b(s){if(/[^\u0000-\u00ff]/.test(s))s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\u0000-\u00ff]/g,'?');var u=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u}
 function fmt(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -1079,10 +1085,10 @@ function parse(text){
  return {rows:rows,zero:zero,nacc:nacc};
 }
 function ingest(text,label){
- show('');$('iso').classList.add('hide');ROWS=[];OUT='';
+ show('');$('iso').classList.add('hide');ROWS=[];OUT='';ORIG='';
  var p=parse(text);
  if(!p.nacc||!p.rows.length){show('Não encontrei o extrato do Sicredi neste texto. Ele deve ter as linhas “UNIAO ... Conta 00000-0” e os lançamentos com data. Confira se copiou da tela certa.');return}
- ROWS=p.rows;ROWS.zero=p.zero;ROWS.nacc=p.nacc;
+ ORIG=text;ROWS=p.rows;ROWS.zero=p.zero;ROWS.nacc=p.nacc;
  var cnt={};ROWS.forEach(function(r){cnt[r.d]=(cnt[r.d]||0)+1});
  var ds=Object.keys(cnt).sort(function(a,b){return key(a)<key(b)?-1:1});
  ROWS.days=ds;ROWS.cnt=cnt;
@@ -1150,6 +1156,12 @@ $('isdl').onclick=async function(){
  if(!/\.txt$/i.test(n))n+='.txt';
  var r=await window.baixarArquivo(n,s2b(OUT));
  if(r==='erro'||r==='bloqueado')show(r==='bloqueado'?'A plataforma só libera o download deste artefato para membros da organização do dono. Use o botão “Copiar conteúdo”, cole em um bloco de notas e salve como .txt.':'Não foi possível baixar o arquivo. Use o botão “Copiar conteúdo”, cole em um bloco de notas e salve como .txt.');else show('');
+};
+$('isorig').onclick=async function(){
+ if(!ORIG)return;
+ var n=($('isn').value||'Sicredi.txt').replace(/[\\\/:*?"<>|]+/g,'_').trim().replace(/\.txt$/i,'')+' original.txt';
+ var r=await window.baixarArquivo(n,new TextEncoder().encode(ORIG));
+ if(r==='erro'||r==='bloqueado')show(r==='bloqueado'?'A plataforma só libera o download deste artefato para membros da organização do dono.':'Não foi possível baixar o arquivo original.');else show('');
 };
 $('iscp').onclick=function(){
  if(!OUT)return;var b=$('iscp');
