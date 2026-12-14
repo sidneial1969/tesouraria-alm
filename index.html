@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">70</span><br>Atualizado em <span id="upd">14/12/2026 16:39</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">71</span><br>Atualizado em <span id="upd">14/12/2026 16:44</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -478,7 +478,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <li>Na análise, cada igreja com divergência ou aviso tem um botão verde para aceitar o caso (usa o nome sugerido, se houver). Só entram no ZIP e na pasta as igrejas OK e as aceitas; o botão “Desfazer” tira a aceitação. Igreja sem os PDFs M e R, quando aceita, sai com “sem MF” no fim do nome (por exemplo, 1112091 - 3953251413 - 50 sem MF.pdf). A aceitação vale até você carregar outra pasta.</li>
 <li>Funciona com contas do Bradesco e do Sicredi. Exemplo do nome no Sicredi: 1112091 - 3953251215 - 1600.pdf (o último número é o da igreja, igual ao do arquivo salvo).</li>
 <li>A seção “Analisar PDFs que já foram juntados” lê um PDF já pronto, separa as páginas em C, M, O e R, confere a ordem, o período, a conta, os saldos e se o nome do arquivo bate com o conteúdo.</li>
-<li>O resultado sai em um ZIP. Em computador, com Chrome ou Edge, também dá para salvar direto numa pasta que você escolher.</li>
+<li>O resultado sai em um ZIP. Em computador, com Chrome ou Edge, também dá para salvar direto numa pasta que você escolher. Para salvar direto na pasta, abra o aplicativo pelo endereço próprio (https://sidneial1969.github.io/tesouraria-alm/), porque dentro da página do Claude o navegador bloqueia isso. O Safari não tem esse recurso.</li>
 </ul></div>
 </section>
 <section id="pa" class="hide">
@@ -1369,7 +1369,12 @@ $('jzip').onclick=function(){
   else await flush()})};
 if(!window.showDirectoryPicker)$('jdir').classList.add('hide');
 $('jdir').onclick=async function(){
- var dir;try{dir=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){if(e&&e.name!=='AbortError')err('O navegador não permitiu salvar direto numa pasta aqui. Use “Gerar ZIP”.');return}
+ var dir;try{dir=await window.showDirectoryPicker({mode:'readwrite',id:'tesourariaalm'})}catch(e){if(e&&e.name==='AbortError')return;
+  var emb=false;try{emb=window.top!==window.self}catch(x){emb=true}
+  var GH='https://sidneial1969.github.io/tesouraria-alm/',box=$('jer');box.textContent='';
+  box.appendChild(document.createTextNode(emb?'Aqui dentro da página do Claude o navegador bloqueia a gravação direta numa pasta e nem chega a pedir a sua permissão. Abra o aplicativo pelo endereço próprio e clique de novo em “Salvar numa pasta”: o navegador vai perguntar se você libera a pasta. Enquanto isso, use “Gerar ZIP”. ':'O navegador não liberou a gravação nesta pasta ('+((e&&e.name)||'erro')+'). Escolha outra pasta (o Chrome não aceita Mesa, Documentos ou Downloads em si, só uma pasta dentro deles) ou use “Gerar ZIP”. '));
+  if(emb){var lk=document.createElement('a');lk.href=GH;lk.target='_blank';lk.rel='noopener';lk.textContent='Abrir o aplicativo em página própria';lk.style.cssText='font-weight:700;text-decoration:underline;color:inherit';box.appendChild(lk)}
+  box.classList.remove('hide');return}
  run(async function(nm,b){try{var fh=await dir.getFileHandle(nm,{create:true}),w=await fh.createWritable();await w.write(b);await w.close()}catch(e){e._fatal=true;e.message='Não consegui gravar na pasta escolhida.';throw e}},async function(){})};
 $('jcp').onclick=function(){
  var t=Object.keys(CH).sort(ksort).map(function(k){return CH[k]}).filter(function(c){return c.s&&c.s.k==='falta'}).map(function(c){return 'Igreja '+lab(c)+': '+c.s.t}).join('\n'),b=$('jcp'),o=b.textContent;
