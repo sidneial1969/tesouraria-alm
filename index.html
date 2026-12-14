@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">67</span><br>Atualizado em <span id="upd">10/12/2026 10:37</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">68</span><br>Atualizado em <span id="upd">14/12/2026 16:00</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -414,12 +414,14 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <section id="jo" class="hide" aria-live="polite">
  <div class="sum" id="jsum"></div>
  <div id="jmiss" class="err hide"></div>
+ <div id="jhold" class="notes hide" style="margin-top:4px;font-weight:600"></div>
  <div id="jign" class="notes" style="margin-top:4px"></div>
  <div class="row"><button type="button" id="jzip">Gerar ZIP com os PDFs juntos</button><button type="button" class="ghost" id="jdir">Salvar numa pasta</button><button type="button" class="ghost" id="jcp">Copiar lista do que falta</button></div>
  <div class="row" style="margin-top:0"><button type="button" class="ghost tut" id="jan">Analisar saldos e ordem dos PDFs</button></div>
  <div id="jprog" class="notes" style="margin-top:0"></div>
  <section id="ja" class="hide excl" aria-live="polite">
   <b>Análise dos saldos e da ordem dos PDFs</b>
+  <p class="notes" style="margin:4px 0 0">Nas igrejas com divergência ou aviso, clique em “Usar nome sugerido e considerar OK” (ou “Considerar OK e incluir mesmo assim”) para aceitar o caso. Só entram no ZIP e na pasta as igrejas OK e as que você aceitar; as demais ficam de fora até você decidir.</p>
   <div class="sum" id="jasum" style="margin-top:8px"></div>
   <div class="row" style="margin-top:0"><button type="button" class="ghost" id="jacp">Copiar relatório das divergências</button></div>
   <div class="wrap"><table style="min-width:1000px"><thead><tr><th>Igreja</th><th>Ordem dos PDFs</th><th>Período</th><th class="n">Saldo C</th><th class="n">Saldo M</th><th class="n">Saldo O</th><th class="n">Saldo R</th><th>Resultado</th></tr></thead><tbody id="jatb"></tbody></table></div>
@@ -473,6 +475,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <li>Se faltar um dos 4 PDFs de uma igreja, ela aparece em vermelho com a letra que falta, e o PDF dela não é gerado até você providenciar o arquivo.</li>
 <li>Se houver dois arquivos com a mesma igreja e a mesma letra, o módulo avisa e não escolhe por você.</li>
 <li>O botão “Analisar saldos e ordem dos PDFs” lê o conteúdo de cada PDF e confere se C é a conciliação (capa), M o movimento financeiro, O o extrato do banco e R o razão, se o período, a conta e os saldos finais são os mesmos nos quatro e se o saldo da conciliação fechou em zero.</li>
+<li>Na análise, cada igreja com divergência ou aviso tem um botão verde para aceitar o caso (usa o nome sugerido, se houver). Só entram no ZIP e na pasta as igrejas OK e as aceitas; o botão “Desfazer” tira a aceitação. A aceitação vale até você carregar outra pasta.</li>
 <li>Funciona com contas do Bradesco e do Sicredi. Exemplo do nome no Sicredi: 1112091 - 3953251215 - 1600.pdf (o último número é o da igreja, igual ao do arquivo salvo).</li>
 <li>A seção “Analisar PDFs que já foram juntados” lê um PDF já pronto, separa as páginas em C, M, O e R, confere a ordem, o período, a conta, os saldos e se o nome do arquivo bate com o conteúdo.</li>
 <li>O resultado sai em um ZIP. Em computador, com Chrome ou Edge, também dá para salvar direto numa pasta que você escolher.</li>
@@ -1280,6 +1283,7 @@ function suggestName(ct,n){var r=nameFrom(ct,n);if(r.name)return clean(r.name);
  var cc=/Conta\s+cont[áa]bil\s*:+\s*(\d+)/i.exec(ct),bk=/Conta\s+banc[áa]ria\s*:+\s*(.+)/i.exec(ct);if(!cc||!bk)return null;
  var m=/(\d+)\s*-\s*\S*\s*\/\s*(\d+)\s*-\s*(\w)/.exec(bk[1]);if(!m)return null;
  return cc[1]+' - '+m[1].replace(/^0+/,'')+m[2].replace(/^0+/,'')+m[3]+' - '+n}
+function held(c){return !!(c.an&&!c.acc&&c.an.a.status!=='OK')}
 function status(c){
  var miss=ORDER.filter(function(L){return !(c.f[L]&&c.f[L].length)}),dup=ORDER.filter(function(L){return c.f[L]&&c.f[L].length>1});
  if(miss.length)return {k:'falta',t:'Falta: '+miss.join(', ')};
@@ -1291,20 +1295,21 @@ function status(c){
  return {k:'ok',t:c.note?'Pronto — atenção: '+c.note:'Pronto'}}
 function render(){
  var ks=Object.keys(CH).sort(function(a,b){return a-b}),tb=$('jtb');tb.textContent='';
- var ok=0,falta=[],prob=0;
+ var ok=0,falta=[],prob=0,hold=[];
  ks.forEach(function(k){var c=CH[k],s=status(c);c.s=s;
-  if(s.k==='ok')ok++;else if(s.k==='falta')falta.push(c);else prob++;
+  if(s.k==='ok'){ok++;if(held(c))hold.push(c)}else if(s.k==='falta')falta.push(c);else prob++;
   var tr=document.createElement('tr'),td=document.createElement('td');td.textContent=k;tr.appendChild(td);
   ORDER.forEach(function(L){var d=document.createElement('td'),n=(c.f[L]||[]).length;d.textContent=n===0?'—':(n===1?'✓':n+'×');if(n!==1)d.style.color='var(--dffg)';tr.appendChild(d)});
   var tn=document.createElement('td'),inp=document.createElement('input');inp.type='text';inp.style.cssText='min-width:300px;max-width:none';inp.value=c.name||'';inp.setAttribute('aria-label','Nome do PDF final da igreja '+k);
   inp.addEventListener('change',function(){c.name=inp.value;c.err=null;render()});tn.appendChild(inp);tr.appendChild(tn);
   var ts=document.createElement('td');ts.textContent=s.t;ts.style.fontWeight='600';ts.style.color=s.k==='ok'?'var(--okfg)':'var(--dffg)';tr.appendChild(ts);tb.appendChild(tr)});
  var sm=$('jsum');sm.textContent='';
- [['',ks.length+' igrejas'],['OK',ok+' prontas'],[falta.length?'NF':'',falta.length+' com PDF faltando'],[prob?'DIF':'',prob+' com outro problema']].forEach(function(p){var s=document.createElement('span');s.className='chip'+(p[0]?' '+p[0]:'');s.textContent=p[1];sm.appendChild(s)});
+ [['',ks.length+' igrejas'],['OK',(ok-hold.length)+' prontas'],[falta.length?'NF':'',falta.length+' com PDF faltando'],[prob?'DIF':'',prob+' com outro problema']].concat(hold.length?[['NF',hold.length+' aguardando decisão (fora do ZIP)']]:[]).forEach(function(p){var s=document.createElement('span');s.className='chip'+(p[0]?' '+p[0]:'');s.textContent=p[1];sm.appendChild(s)});
  var mm=$('jmiss');
  if(falta.length){mm.textContent='Providenciar os PDFs que faltam: '+falta.map(function(c){return 'igreja '+c.n+' ('+ORDER.filter(function(L){return !(c.f[L]&&c.f[L].length)}).join(', ')+')'}).join(' · ');mm.classList.remove('hide')}else mm.classList.add('hide');
  $('jign').textContent=IGN.length?IGN.length+' arquivo(s) ignorado(s) por não seguirem o padrão (número + C, M, O ou R, em PDF): '+IGN.slice(0,8).join(', ')+(IGN.length>8?' …':''):'';
- $('jzip').disabled=busy||!ok;$('jdir').disabled=busy||!ok;$('jcp').classList.toggle('hide',!falta.length);
+ var hd=$('jhold');if(hold.length){hd.textContent='Ficam fora do ZIP até você decidir na análise abaixo: igreja '+hold.map(function(c){return c.n}).join(', ')+'.';hd.classList.remove('hide')}else hd.classList.add('hide');
+ $('jzip').disabled=busy||!(ok-hold.length);$('jdir').disabled=busy||!(ok-hold.length);$('jcp').classList.toggle('hide',!falta.length);
  $('jo').classList.remove('hide')}
 async function ingest(files){
  err('');$('jprog').textContent='';CH={};IGN=[];
@@ -1338,7 +1343,7 @@ async function merge(c){
  for(var i=0;i<ORDER.length;i++){var src=await PDFLib.PDFDocument.load(await c.f[ORDER[i]][0].arrayBuffer(),{ignoreEncryption:true});
   var pgs=await out.copyPages(src,src.getPageIndices());pgs.forEach(function(p){out.addPage(p)})}
  return out.save()}
-function ready(){return Object.keys(CH).sort(function(a,b){return a-b}).map(function(k){return CH[k]}).filter(function(c){return c.s&&c.s.k==='ok'})}
+function ready(){return Object.keys(CH).sort(function(a,b){return a-b}).map(function(k){return CH[k]}).filter(function(c){return c.s&&c.s.k==='ok'&&!held(c)})}
 async function run(sink,fin){
  if(busy)return;if(!window.PDFLib){err('A biblioteca de junção de PDF não carregou. Recarregue a página.');return}
  var rs=ready();if(!rs.length)return;busy=true;err('');render();var bad=[];
@@ -1460,19 +1465,26 @@ async function pdfTextAll(file){
  var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,t='';
  try{for(var p=1;p<=pdf.numPages;p++){var pg=await pdf.getPage(p),c=await pg.getTextContent();t+=lines(c.items)+'\n';pg.cleanup()}}finally{await pdf.destroy()}
  return t}
-function mkChips(sm,cnt,tb,labs){sm.textContent='';var sel={};labs=labs||['sem divergência','com aviso','com divergência'];
+function mkChips(sm,cnt,tb,labs,keep){sm.textContent='';var sel=(keep&&sm._sel)||{};sm._sel=sel;labs=labs||['sem divergência','com aviso','com divergência'];
  function apply(){var any=Object.keys(sel).some(function(k){return sel[k]});
   Array.prototype.forEach.call(tb.rows,function(r){r.style.display=(!any||sel[r.dataset.st])?'':'none'});
   Array.prototype.forEach.call(sm.querySelectorAll('button'),function(b){var on=b.dataset.k==='*'?!any:!!sel[b.dataset.k];b.setAttribute('aria-pressed',on?'true':'false');b.style.outline=on?'2px solid currentColor':'none';b.style.opacity=(any&&!on&&b.dataset.k!=='*')?'.6':'1'})}
  [['*','','Todos ('+(cnt.OK+cnt['Atenção']+cnt['Divergência'])+')'],['OK','OK',cnt.OK+' '+labs[0]],['Atenção',cnt['Atenção']?'NF':'',cnt['Atenção']+' '+labs[1]],['Divergência',cnt['Divergência']?'DIF':'',cnt['Divergência']+' '+labs[2]]].forEach(function(p){
   var b=document.createElement('button');b.type='button';b.className='chip'+(p[1]?' '+p[1]:'');b.dataset.k=p[0];b.textContent=p[2];b.style.cssText='cursor:pointer;font:inherit;border:0';
-  b.addEventListener('click',function(){if(p[0]==='*')sel={};else sel[p[0]]=!sel[p[0]];apply()});sm.appendChild(b)});
+  b.addEventListener('click',function(){if(p[0]==='*')Object.keys(sel).forEach(function(k){delete sel[k]});else sel[p[0]]=!sel[p[0]];apply()});sm.appendChild(b)});
  apply()}
 function saldoOk(a){var v=['C','M','O','R'].map(function(L){return a.saldo?a.saldo[L]:null});
  if(v.some(function(x){return x===null||x===undefined}))return false;
  if(a.issues.some(function(x){return x.indexOf('Saldos finais diferentes')===0}))return false;
  return v.every(function(x){return x===v[0]})}
-function resCell(td,a,det,css,sug){var d=td('','',css);
+function resCell(td,a,det,css,sug,act){var d=td('','',css);
+ if(act&&act.c.acc){var ac=act.c;d.style.color='var(--okfg)';
+  var g0=document.createElement('span');g0.textContent='OK — aceito por você';d.appendChild(g0);
+  var o0=document.createElement('div');o0.style.cssText='font-weight:400;opacity:.8;margin-top:2px';o0.textContent='Análise original: '+a.status+(det.length?' — '+det.join(' | '):'');d.appendChild(o0);
+  var i0=document.createElement('div');i0.style.cssText='margin-top:4px';
+  i0.textContent=(ac.s&&ac.s.k==='ok')?'Entra no ZIP como “'+clean(ac.name)+'.pdf”.':'Ainda não entra no ZIP: '+(ac.s?ac.s.t:'')+'.';d.appendChild(i0);
+  var u0=document.createElement('button');u0.type='button';u0.className='ghost';u0.textContent='Desfazer';u0.style.cssText='padding:2px 8px;font-size:.8em;margin-top:6px;font-weight:600';u0.onclick=function(){act.set(false)};d.appendChild(u0);
+  return d}
  if(a.status!=='OK'&&saldoOk(a)){var g=document.createElement('span');g.textContent='Saldo OK';g.style.color='var(--okfg)';d.appendChild(g);d.appendChild(document.createTextNode(' — '))}
  d.appendChild(document.createTextNode(a.status+(det.length?' — ':'')+det.join(' | ')));
  if(a.status!=='OK'&&sug){d.appendChild(document.createTextNode(' — '));var b=document.createElement('span');b.textContent='Nome sugerido: “'+sug+'.pdf”';b.style.color='var(--sgfg)';d.appendChild(b);
@@ -1482,7 +1494,25 @@ function resCell(td,a,det,css,sug){var d=td('','',css);
    fb=function(){var x=document.createElement('textarea');x.value=sug;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();ok()};
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(sug).then(ok,fb);else fb()};
   d.appendChild(cb)}
+ if(a.status!=='OK'&&act&&act.can){
+  var q=document.createElement('div');q.style.cssText='margin-top:8px';
+  var ab=document.createElement('button');ab.type='button';ab.className='ghost tut';ab.style.cssText='padding:4px 10px;font-size:.85em;font-weight:700;white-space:normal;text-align:left';
+  ab.textContent=sug?'Usar nome sugerido e considerar OK':'Considerar OK e incluir mesmo assim';
+  ab.title='Aceita este caso: a igreja passa a OK e entra no ZIP/pasta'+(sug?' com o nome sugerido':'');
+  ab.onclick=function(){act.set(true)};q.appendChild(ab);d.appendChild(q)}
  return d}
+function effSt(c){return c.acc?'OK':c.an.a.status}
+function stColor(st){return st==='OK'?'var(--okfg)':st==='Atenção'?'var(--nffg)':'var(--dffg)'}
+function canAcc(c){return ORDER.every(function(L){return c.f[L]&&c.f[L].length===1})}
+function buildReport(){var r=[];Object.keys(CH).sort(function(a,b){return a-b}).forEach(function(k){var c=CH[k];if(c.an&&held(c))r.push('Igreja '+c.n+': '+c.an.a.status+' — '+c.an.det.join(' | '))});REPORT=r.join('\n');$('jacp').classList.toggle('hide',!REPORT)}
+function paintSum(cnt,keep){mkChips($('jasum'),cnt,$('jatb'),null,keep);
+ var n=Object.keys(CH).filter(function(k){return CH[k].acc&&CH[k].an}).length;
+ if(n){var s=document.createElement('span');s.className='notes';s.style.cssText='align-self:center;margin:0 0 0 6px';s.textContent='Contando '+n+' aceita(s) por você';$('jasum').appendChild(s)}}
+function recount(){var cnt={OK:0,'Atenção':0,'Divergência':0};Object.keys(CH).forEach(function(k){var c=CH[k];if(c.an)cnt[effSt(c)]++});paintSum(cnt,true);buildReport()}
+function redraw(c){var an=c.an;if(!an)return;
+ resCell(function(v,cls,css){var d=an.cell;d.textContent='';d.style.cssText=css||'';return d},an.a,an.det,an.css,an.sug,mkAct(c));
+ an.tr.dataset.st=effSt(c);recount()}
+function mkAct(c){return {c:c,can:canAcc(c),set:function(v){c.acc=!!v;if(v&&c.an&&c.an.sug){c.name=c.an.sug;c.err=null}render();redraw(c)}}}
 var REPORT='';
 $('jan').onclick=async function(){
  if(busy)return;var ks=Object.keys(CH).sort(function(a,b){return a-b});if(!ks.length)return;
@@ -1495,18 +1525,19 @@ $('jan').onclick=async function(){
   bad.forEach(function(L){a.issues.push('Não consegui ler o PDF '+L);a.status='Divergência'});
   ORDER.forEach(function(L){if(!(c.f[L]&&c.f[L].length)){a.issues.push('Falta o PDF '+L);a.status='Divergência'}});
   var miss=ORDER.filter(function(L){return !(c.f[L]&&c.f[L].length)});if(miss.length)a.ordem=a.ordem.concat(miss.map(function(L){return L+' —'}));
-  cnt[a.status]++;
+  cnt[c.acc?'OK':a.status]++;
   var tr=document.createElement('tr'),per=Object.keys(a.per||{}).length?a.per[Object.keys(a.per)[0]]:'—';
   function td(v,cls,css){var d=document.createElement('td');d.textContent=v;if(cls)d.className=cls;if(css)d.style.cssText=css;tr.appendChild(d);return d}
   td(c.n);td(a.ordem.join('  '),'',a.ordem.some(function(x){return x.indexOf('✗')>-1||x.indexOf('—')>-1})?'color:var(--dffg);font-weight:600':'');
   td(Object.keys(a.per||{}).length>1&&a.issues.some(function(x){return x.indexOf('Períodos')===0})?'diferente':per);
   ['C','M','O','R'].forEach(function(L){td(money(a.saldo?a.saldo[L]:null),'n')});
-  var det=[].concat(a.issues,a.warns.map(function(w){return 'Aviso: '+w})),ts=resCell(td,a,det,'white-space:normal;min-width:320px;font-weight:600;color:'+(a.status==='OK'?'var(--okfg)':a.status==='Atenção'?'var(--nffg)':'var(--dffg)'),sug);
-  tr.dataset.st=a.status;tb.appendChild(tr);
-  if(a.status!=='OK')rep.push('Igreja '+c.n+': '+a.status+' — '+det.join(' | '))}}
+  var det=[].concat(a.issues,a.warns.map(function(w){return 'Aviso: '+w})),css='white-space:normal;min-width:320px;font-weight:600;color:'+stColor(a.status);
+  c.an={a:a,det:det,sug:sug,tr:tr,css:css,cell:null};
+  c.an.cell=resCell(td,a,det,css,sug,mkAct(c));
+  tr.dataset.st=effSt(c);tb.appendChild(tr)}}
  catch(e){err((e&&e.message)||'Não foi possível concluir a análise.')}
- mkChips($('jasum'),cnt,$('jatb'));
- REPORT=rep.join('\n');$('jacp').classList.toggle('hide',!REPORT);$('ja').classList.remove('hide');$('jprog').textContent='';busy=false;render()};
+ paintSum(cnt,false);
+ buildReport();$('ja').classList.remove('hide');$('jprog').textContent='';busy=false;render()};
 $('jacp').onclick=function(){var t=REPORT,b=$('jacp'),o=b.textContent;
  var fb=function(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();b.textContent='Copiado!';setTimeout(function(){b.textContent=o},1400)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent=o},1400)},fb);else fb()};
