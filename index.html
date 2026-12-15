@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">72</span><br>Atualizado em <span id="upd">15/12/2026 09:41</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">73</span><br>Atualizado em <span id="upd">15/12/2026 16:00</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -471,7 +471,8 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <ul>
 <li>O arquivo precisa começar com o número da igreja e a letra, por exemplo 16_c.pdf, 16_m.pdf, 16_o.pdf e 16_r.pdf (também vale 16C.pdf ou “16 C nome.pdf”). Se houver uma palavra entre o número e a letra, como “112 bradesco c.pdf” e “112 bradesco o.pdf”, o módulo trata como outra conta da mesma igreja e gera um PDF separado.</li>
 <li>A ordem da junção é sempre C, M, O, R.</li>
-<li>O nome do PDF final sai do arquivo C: conta contábil - agência e conta do banco (sem traços) - número da igreja. Exemplo: 1112091 - 1462498386 - 16.pdf. Você pode corrigir o nome na tabela antes de gerar.</li>
+<li>O nome do PDF final sai das 3 linhas do cabeçalho do arquivo C: Conta contábil - Sub-Conta Contábil - Departamento Contábil sem o “24” no fim. Exemplo: Conta contábil 1112091, Sub-Conta 1462171757 e Departamento 2924 geram 1112091 - 1462171757 - 29.pdf. Se o C não tiver a Sub-Conta, o módulo monta a conta a partir da “Conta bancária”. Você pode corrigir o nome na tabela antes de gerar.</li>
+<li>A análise compara o C com o extrato (O), o movimento (M) e o razão (R): mesma conta, mesmo período e mesmo saldo final. Também avisa se o Departamento do C for de outra igreja que não a do nome do arquivo.</li>
 <li>Se faltar um dos 4 PDFs de uma igreja, ela aparece em vermelho com a letra que falta, e o PDF dela não é gerado até você providenciar o arquivo.</li>
 <li>Se houver dois arquivos com a mesma igreja e a mesma letra, o módulo avisa e não escolhe por você.</li>
 <li>O botão “Analisar saldos e ordem dos PDFs” lê o conteúdo de cada PDF e confere se C é a conciliação (capa), M o movimento financeiro, O o extrato do banco e R o razão, se o período, a conta e os saldos finais são os mesmos nos quatro e se o saldo da conciliação fechou em zero.</li>
@@ -1270,17 +1271,19 @@ async function pdfText(file){
  var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,t='';
  try{for(var p=1;p<=pdf.numPages&&p<=2;p++){var pg=await pdf.getPage(p),c=await pg.getTextContent();t+=lines(c.items)+'\n';pg.cleanup()}}finally{await pdf.destroy()}
  return t}
+function deptNum(t){var d=/Departamento\s+Cont[áa]bil\s*:+\s*(\d+)/i.exec(t);if(!d)return null;var v=d[1].replace(/^0+/,''),m=/^(\d+)24$/.exec(v);return m?m[1]:v}
 function nameFrom(text,n){
- var cc=/Conta\s+cont[áa]bil\s*:+\s*(\d+)/i.exec(text),bk=/Conta\s+banc[áa]ria\s*:+\s*(.+)/i.exec(text);
+ var cc=/Conta\s+cont[áa]bil\s*:+\s*(\d+)/i.exec(text),bk=/Conta\s+banc[áa]ria\s*:+\s*(.+)/i.exec(text),sc=/Sub-Conta\s+Cont[áa]bil\s*:+\s*(\d+)/i.exec(text),dn=deptNum(text),num=dn||n;
  if(!cc)return {err:'não achei a “Conta contábil” no PDF C'};
- if(!bk)return {err:'não achei a “Conta bancária” no PDF C'};
- var m=/(\d+)\s*-\s*[0-9A-Za-z]\s*\/\s*(\d+)\s*-\s*([0-9A-Za-z])/.exec(bk[1]);
- var note='';
- if(!m&&/(undefined|null|NaN)/i.test(bk[1])){m=/(\d+)\s*-\s*\S*\s*\/\s*(\d+)\s*-\s*(\w)/.exec(bk[1]);
+ var bank=bk?((/^([A-Za-zÀ-ú. ]+?)\s+\d/.exec(bk[1].trim())||[])[1]||''):'';
+ var m=bk?/(\d+)\s*-\s*[0-9A-Za-z]\s*\/\s*(\d+)\s*-\s*([0-9A-Za-z])/.exec(bk[1]):null,note='',alt=null;
+ if(!m&&bk&&/(undefined|null|NaN)/i.test(bk[1])){m=/(\d+)\s*-\s*\S*\s*\/\s*(\d+)\s*-\s*(\w)/.exec(bk[1]);
   if(m)note='O PDF C está com “'+bk[1].trim().slice(0,50)+'” na conta bancária (dígito faltando). Ignorei isso para montar o nome, mas vale corrigir na origem'}
+ if(m)alt=cc[1]+' - '+m[1].replace(/^0+/,'')+m[2].replace(/^0+/,'')+m[3]+' - '+n;
+ if(sc)return {note:'',name:cc[1]+' - '+sc[1]+' - '+num,alt:alt,bank:bank,igreja:dn};
+ if(!bk)return {err:'não achei a “Sub-Conta Contábil” nem a “Conta bancária” no PDF C'};
  if(!m)return {err:'conta bancária em formato que o módulo ainda não conhece: “'+bk[1].trim().slice(0,50)+'”'};
- var ag=m[1].replace(/^0+/,''),ct=m[2].replace(/^0+/,'');
- return {note:note,name:cc[1]+' - '+ag+ct+m[3]+' - '+n,bank:(/^([A-Za-zÀ-ú. ]+?)\s+\d/.exec(bk[1].trim())||[])[1]||''}}
+ return {note:note,name:cc[1]+' - '+m[1].replace(/^0+/,'')+m[2].replace(/^0+/,'')+m[3]+' - '+num,bank:bank,igreja:dn}}
 function suggestName(ct,n){var r=nameFrom(ct,n);if(r.name)return clean(r.name);
  var cc=/Conta\s+cont[áa]bil\s*:+\s*(\d+)/i.exec(ct),bk=/Conta\s+banc[áa]ria\s*:+\s*(.+)/i.exec(ct);if(!cc||!bk)return null;
  var m=/(\d+)\s*-\s*\S*\s*\/\s*(\d+)\s*-\s*(\w)/.exec(bk[1]);if(!m)return null;
@@ -1401,6 +1404,7 @@ function parseC(t){
  var p=/Per[ií]odo:\s*([A-Za-zÀ-ú]+)-(\d{4})/.exec(t);if(p&&MES[nrm(p[1]).toLowerCase()])r.per=mm(MES[nrm(p[1]).toLowerCase()],p[2]);
  var a=/Conta banc[áa]ria\s*:+\s*([^\d\n]*?)\s*(\d+)\s*-\s*\w\s*\/\s*(\d+)\s*-\s*(\w)/.exec(t);if(a){r.bankName=a[1].trim();r.acct=accKey(a[2],a[3],a[4])}
  var s=/Sub-Conta Cont[áa]bil\s*:+\s*(\d+)/.exec(t);if(s)r.sub=s[1];
+ var dn=deptNum(t);if(dn)r.igreja=dn;
  r.saldo=r.fin;return r}
 function parseM(t){
  var r={},tl=lastLine(t,/^\s*Total\s+(-?[\d.]+,\d{2}\s*){1,}$/),n=tl?nums(tl):[];
@@ -1449,7 +1453,9 @@ function analyze(texts,n){
  if(Object.keys(ps).length>1)res.issues.push('Períodos diferentes: '+Object.keys(ps).map(function(p){return p+' ('+ps[p].join(', ')+')'}).join(' · '));
  // igreja no M
  if(S.M&&S.M.igreja&&String(n)!==S.M.igreja)res.issues.push('O movimento financeiro (M) é da igreja '+S.M.igreja+', mas o arquivo foi salvo como igreja '+n);
+ if(S.C&&S.C.igreja&&String(n)!==S.C.igreja)res.issues.push('O C (Departamento Contábil) é da igreja '+S.C.igreja+', mas o arquivo foi salvo como igreja '+n);
  // conta
+ if(S.R&&S.C&&S.R.sub&&S.C.sub&&S.R.sub===S.C.sub&&S.C.acct)S.R.acct=S.C.acct;
  res.acct=(S.R&&S.R.acct)||(S.C&&S.C.acct)||'';
  var ac={};[['C',S.C&&S.C.acct],['O',S.O&&S.O.acct],['R',S.R&&S.R.acct]].forEach(function(x){if(x[1])(ac[x[1]]=ac[x[1]]||[]).push(x[0])});
  if(Object.keys(ac).length>1)res.issues.push('Contas bancárias diferentes: '+Object.keys(ac).map(function(a){return a+' ('+ac[a].join(', ')+')'}).join(' · '));
@@ -1597,7 +1603,7 @@ async function analyzeMerged(files){
    if(!mn)a.warns.push('O nome do arquivo não segue o padrão “conta contábil - conta do banco - igreja”, então não foi conferido');
    else if(cseg){var ex=nameFrom(cseg.text,n);
     if(ex.err)a.warns.push('Não consegui conferir o nome: '+ex.err);
-    else{if(clean(ex.name).toLowerCase()!==nm.toLowerCase())a.issues.push('O nome do arquivo não bate com o conteúdo')}}
+    else{var okn=[ex.name,ex.alt].filter(Boolean).some(function(x){return clean(x).toLowerCase()===nm.toLowerCase()});if(!okn)a.issues.push('O nome do arquivo não bate com o conteúdo (esperado: “'+clean(ex.name)+'”)')}}
    if(cseg)sug=suggestName(cseg.text,n);
    a.status=a.issues.length?'Divergência':(a.warns.length?'Atenção':'OK')}
   catch(e){a={ordem:[],issues:['Não consegui ler este PDF'],warns:[],saldo:{},per:{},status:'Divergência'}}
