@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">71</span><br>Atualizado em <span id="upd">14/12/2026 16:44</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">72</span><br>Atualizado em <span id="upd">15/12/2026 09:41</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -1505,7 +1505,7 @@ function resCell(td,a,det,css,sug,act){var d=td('','',css);
   var q=document.createElement('div');q.style.cssText='margin-top:8px';
   if(act.miss.length){var inf=document.createElement('div');inf.style.cssText='font-weight:400;margin-bottom:6px';
    var sc=a.saldo&&a.saldo.C;
-   inf.textContent='Faltam os PDFs '+act.miss.join(' e ')+'. Se a igreja não teve movimentação financeira, isso é normal. Salvar mesmo assim junta só os PDFs que existem'+((sc!==null&&sc!==undefined)?' (saldo do C: '+money(sc)+')':'')+' e acrescenta “'+sufOf(act.miss).trim()+'” no fim do nome.';q.appendChild(inf)}
+   inf.textContent='Faltam os PDFs '+(act.miss.length>1?act.miss.slice(0,-1).join(', ')+' e '+act.miss[act.miss.length-1]:act.miss[0])+'. Se a igreja não teve movimentação financeira, isso é normal. Salvar mesmo assim junta só os PDFs que existem'+((sc!==null&&sc!==undefined)?' (saldo do C: '+money(sc)+')':'')+' e acrescenta “'+sufOf(act.miss).trim()+'” no fim do nome.';q.appendChild(inf)}
   var ab=document.createElement('button');ab.type='button';ab.className='ghost tut';ab.style.cssText='padding:4px 10px;font-size:.85em;font-weight:700;white-space:normal;text-align:left';
   ab.textContent=act.miss.length?'Salvar mesmo assim ('+sufOf(act.miss).trim()+')':(sug?'Usar nome sugerido e considerar OK':'Considerar OK e incluir mesmo assim');
   ab.title='Aceita este caso: a igreja passa a OK e entra no ZIP/pasta'+(act.miss.length?' sem os PDFs que faltam':(sug?' com o nome sugerido':''));
@@ -1514,7 +1514,7 @@ function resCell(td,a,det,css,sug,act){var d=td('','',css);
 function effSt(c){return c.acc?'OK':c.an.a.status}
 function stColor(st){return st==='OK'?'var(--okfg)':st==='Atenção'?'var(--nffg)':'var(--dffg)'}
 function missL(c){return ORDER.filter(function(L){return !(c.f[L]&&c.f[L].length)})}
-function sufOf(m){if(!m.length)return '';var k=m.join('');return (k==='M'||k==='MR')?' sem MF':' sem '+m.join('+')}
+function sufOf(m){if(!m.length)return '';return m.indexOf('M')>=0?' sem MF':' sem '+m.join('+')}
 function canAcc(c){return ORDER.every(function(L){return !(c.f[L]&&c.f[L].length>1)})&&!!(c.f.C&&c.f.C.length===1)}
 function buildReport(){var r=[];Object.keys(CH).sort(ksort).forEach(function(k){var c=CH[k];if(c.an&&held(c))r.push('Igreja '+lab(c)+': '+c.an.a.status+' — '+c.an.det.join(' | '))});REPORT=r.join('\n');$('jacp').classList.toggle('hide',!REPORT)}
 function paintSum(cnt,keep){mkChips($('jasum'),cnt,$('jatb'),null,keep);
