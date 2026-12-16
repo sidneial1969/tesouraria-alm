@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">75</span><br>Atualizado em <span id="upd">16/12/2026 11:46</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">76</span><br>Atualizado em <span id="upd">16/12/2026 12:04</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -619,7 +619,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <div class="row" style="align-items:center;margin-top:10px">
 <button type="button" id="dpxl">Baixar Excel (XLSX)</button>
 <button type="button" id="dppd">Baixar PDF</button>
-<button type="button" class="ghost tut" id="dpbulk">Marcar os recorrentes pendentes como "Não é duplicada"</button>
+<button type="button" class="ghost tut" id="dpbulk">Marcar as despesas recorrentes pendentes como "Não é duplicada"</button>
 <button type="button" class="ghost" id="dplc">Limpar decisões e observações</button>
 </div>
 <div id="dpls" style="margin-top:14px"></div>
@@ -627,7 +627,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <div class="notes" style="margin-top:16px"><b>Como funciona</b><ul>
 <li><b>Alta:</b> mesmo valor e mesmo número de nota, em datas próximas. <b>Média:</b> mesmo valor com descrição parecida, ou mesma nota com valor diferente. <b>Baixa:</b> mesmo valor e mesma empresa em datas muito próximas.</li>
 <li>Quando o valor se repete em meses diferentes (período diferente na descrição ou datas distantes), o módulo avisa que <b>parece despesa recorrente</b>, como zelador, tarifa, seguro, internet ou energia. É só uma sugestão: quem decide é o auditor.</li>
-<li>Botões de cada grupo: <b>Não é duplicada</b> ou <b>É duplicada</b>. Dá para desfazer. A observação é opcional.</li>
+<li>A decisão é tomada em <b>cada despesa</b>: <b>Não é duplicada</b> ou <b>É duplicada</b>, com observação opcional. Dá para desfazer. Cada grupo também tem atalhos para marcar de uma vez as pendentes.</li>
 <li>As decisões e observações ficam salvas neste navegador e voltam quando o mesmo relatório é enviado de novo. A exportação leva os grupos, as decisões e as observações. Nada é enviado a ninguém.</li>
 </ul></div>
 </div>
@@ -2362,11 +2362,16 @@ function rebuild(){
  var cnt={},tot=0,seen={},out=[];
  FILES.forEach(function(f){f.rows.forEach(function(r){prep(r);r.f=f.name;var k=r.id+'|'+r.cat+'|'+r.emp+'|'+r.user;var o=(cnt[k]=cnt[k]||{});o[f.name]=(o[f.name]||0)+1})});
  var allow={};Object.keys(cnt).forEach(function(k){allow[k]=Math.max.apply(null,Object.keys(cnt[k]).map(function(n){return cnt[k][n]}))});
- FILES.forEach(function(f){f.rows.forEach(function(r){tot++;var k=r.id+'|'+r.cat+'|'+r.emp+'|'+r.user;if((seen[k]||0)>=allow[k])return;seen[k]=(seen[k]||0)+1;out.push(r)})});
+ var nth={};FILES.forEach(function(f){f.rows.forEach(function(r){tot++;var k=r.id+'|'+r.cat+'|'+r.emp+'|'+r.user;if((seen[k]||0)>=allow[k])return;seen[k]=(seen[k]||0)+1;nth[r.id]=(nth[r.id]||0)+1;r.rk=r.id+'#'+nth[r.id];out.push(r)})});
  DUPS=tot-out.length;ROWS=out;CL=detect(out);SHOWN=0;draw()}
 
 /* ---------- tela ---------- */
-function st(g){return (DEC[g.key]&&DEC[g.key].st)||'p'}
+function rst(r){return (DEC[r.rk]&&DEC[r.rk].st)||'p'}
+function robs(r){return (DEC[r.rk]&&DEC[r.rk].obs)||''}
+function setR(r,v){if(v==='p'){if(DEC[r.rk]){delete DEC[r.rk].st;if(!DEC[r.rk].obs)delete DEC[r.rk]}}else{DEC[r.rk]=DEC[r.rk]||{};DEC[r.rk].st=v}saveDEC()}
+function st(g){var a=g.items.map(rst);if(a.indexOf('p')>=0)return 'p';if(a.indexOf('du')>=0)return 'du';return 'nd'}
+function cnt3(g){var c={p:0,nd:0,du:0};g.items.forEach(function(r){c[rst(r)]++});return c}
+function riskOf(g){var l=g.items.filter(function(r){return rst(r)!=='nd'});return l.length<2?0:l.slice(1).reduce(function(s,r){return s+r.v},0)}
 function drawFiles(){
  var b=$('dpfl');b.textContent='';
  FILES.forEach(function(f,i){var s=document.createElement('span');s.className='chip';s.textContent=f.name+' · '+f.rows.length+' despesas ';
@@ -2390,11 +2395,11 @@ function draw(){
  mkChip(lv,'Todos os níveis ('+base.length+')',!anyL,function(){LV={};SHOWN=0;draw()});
  ['a','m','b'].forEach(function(k){mkChip(lv,LVN[k]+' ('+lc[k]+')',!!LV[k],function(){LV[k]=!LV[k];SHOWN=0;draw()})});
  var sb=$('dpst');sb.textContent='';
- mkChip(sb,'Todas as decisões ('+b2.length+')',!anyS,function(){STF={};SHOWN=0;draw()});
- [['p','Pendentes'],['nd','Não é duplicada'],['du','É duplicada']].forEach(function(x){mkChip(sb,x[1]+' ('+sc[x[0]]+')',!!STF[x[0]],function(){STF[x[0]]=!STF[x[0]];SHOWN=0;draw()})});
- var risk=0,pend=0;CL.forEach(function(g){var s=st(g);if(s!=='nd'){risk+=g.risk}if(s==='p')pend++});
+ mkChip(sb,'Todos os grupos ('+b2.length+')',!anyS,function(){STF={};SHOWN=0;draw()});
+ [['p','Com itens pendentes'],['nd','Todas "não duplicada"'],['du','Com "é duplicada"']].forEach(function(x){mkChip(sb,x[1]+' ('+sc[x[0]]+')',!!STF[x[0]],function(){STF[x[0]]=!STF[x[0]];SHOWN=0;draw()})});
+ var risk=0,pend=0,dn=0,tr=0;CL.forEach(function(g){risk+=riskOf(g);if(st(g)==='p')pend++;g.items.forEach(function(r){tr++;if(rst(r)!=='p')dn++})});
  var p0=ROWS.map(function(r){return r.dt}).filter(Boolean).sort();
- $('dptot').textContent=ROWS.length+' despesas analisadas'+(p0.length?' ('+brd(p0[0])+' a '+brd(p0[p0.length-1])+')':'')+' · '+CL.length+' grupos suspeitos ('+pend+' pendentes) · Valor possivelmente duplicado (sem o 1º de cada grupo, exceto os "não duplicados"): R$ '+fmt(risk)+(DUPS?' · '+DUPS+' linha(s) repetida(s) entre arquivos contada(s) uma vez':'');
+ $('dptot').textContent=ROWS.length+' despesas analisadas'+(p0.length?' ('+brd(p0[0])+' a '+brd(p0[p0.length-1])+')':'')+' · '+CL.length+' grupos suspeitos ('+pend+' com itens pendentes) · '+dn+' de '+tr+' despesas já decididas · Valor possivelmente duplicado (sem a 1ª de cada grupo e sem as marcadas "não duplicada"): R$ '+fmt(risk)+(DUPS?' · '+DUPS+' linha(s) repetida(s) entre arquivos contada(s) uma vez':'');
  SHOWN=Math.min(Math.max(SHOWN,PAGE),VIEW.length);paintList()}
 function el(t,css,txt){var e=document.createElement(t);if(css)e.style.cssText=css;if(txt!==undefined)e.textContent=txt;return e}
 function paintList(){
@@ -2412,44 +2417,52 @@ function card(g){
  if(g.rec)h.appendChild(el('span','padding:2px 8px;border-radius:6px;background:var(--nfbg);color:var(--nffg);font-size:12px;font-weight:600','Parece despesa recorrente'));
  c.appendChild(h);
  var w=el('div','overflow-x:auto'),t=document.createElement('table');
- var th=document.createElement('tr');['Data','Categoria','Descrição','Nº','Empresa','Valor','Usuário'].forEach(function(x,k){th.appendChild(el('th',k===5?'text-align:right':'',x))});
+ var th=document.createElement('tr');['Data','Categoria','Descrição','Nº','Empresa','Valor','Usuário','Decisão do auditor','Observação'].forEach(function(x,k){th.appendChild(el('th',k===5?'text-align:right':'',x))});
  var hd=document.createElement('thead');hd.appendChild(th);t.appendChild(hd);var tb=document.createElement('tbody');
  g.items.forEach(function(r){var tr=document.createElement('tr');
-  [brd(r.dt),r.cat,r.desc,r.num,r.emp,fmt(r.v),r.user.replace(/\s*\(\d+\)$/,'')].forEach(function(x,k){var d=el('td',k===2?'white-space:normal;min-width:260px':(k===5?'text-align:right;white-space:nowrap':''),x);tr.appendChild(d)});tb.appendChild(tr)});
+  function paint(){var s=rst(r);tr.style.background=s==='nd'?'var(--okbg)':s==='du'?'var(--dfbg)':''}
+  [brd(r.dt),r.cat,r.desc,r.num,r.emp,fmt(r.v),r.user.replace(/\s*\(\d+\)$/,'')].forEach(function(x,k){tr.appendChild(el('td',k===2?'white-space:normal;min-width:240px':(k===5?'text-align:right;white-space:nowrap':''),x))});
+  var dc=el('td','white-space:nowrap;min-width:230px');
+  function drawDec(){dc.textContent='';var s=rst(r);
+   function bt(label,cls,v){var b=el('button','padding:4px 10px;margin:0 6px 0 0',label);b.type='button';b.className=cls;b.onclick=function(){setR(r,v);drawDec();paint();upd()};dc.appendChild(b)}
+   if(s==='p'){bt('Não é duplicada','ghost tut','nd');bt('É duplicada','ghost','du')}
+   else{dc.appendChild(el('b','margin-right:8px;color:'+(s==='nd'?'var(--okfg)':'var(--dffg)'),s==='nd'?'Não é duplicada':'É duplicada'));bt('Desfazer','ghost','p')}}
+  drawDec();paint();tr.appendChild(dc);
+  var oc=el('td','min-width:200px'),inp=el('input','min-width:190px;max-width:none');inp.type='text';inp.maxLength=200;inp.placeholder='Observação (opcional)';inp.value=robs(r);inp.setAttribute('aria-label','Observação do auditor');
+  inp.addEventListener('input',function(){var v=inp.value;DEC[r.rk]=DEC[r.rk]||{};if(v.trim())DEC[r.rk].obs=v;else delete DEC[r.rk].obs;if(!DEC[r.rk].st&&!DEC[r.rk].obs)delete DEC[r.rk];saveDEC()});
+  oc.appendChild(inp);tr.appendChild(oc);tb.appendChild(tr)});
  t.appendChild(tb);w.appendChild(t);c.appendChild(w);
- if(g.rec&&s==='p')c.appendChild(el('div','margin-top:8px;color:var(--mute);font-size:13px','Sugestão: o valor se repete em períodos diferentes. Se for um custo fixo (zelador, tarifa, seguro, internet), marque "Não é duplicada".'));
+ if(g.rec&&s==='p')c.appendChild(el('div','margin-top:8px;color:var(--mute);font-size:13px','Sugestão: o valor se repete em períodos diferentes. Se for um custo fixo (zelador, tarifa, seguro, internet), marque cada despesa como "Não é duplicada".'));
  var a=el('div','display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px');
- function btn(label,cls,fn){var b=el('button','',label);b.type='button';b.className=cls;b.onclick=fn;a.appendChild(b)}
- function setS(v){if(v==='p')delete DEC[g.key];else{DEC[g.key]=DEC[g.key]||{};DEC[g.key].st=v}if(DEC[g.key]&&!DEC[g.key].st&&!DEC[g.key].obs)delete DEC[g.key];saveDEC();draw()}
- if(s==='p'){btn('Não é duplicada','ghost tut',function(){setS('nd')});btn('É duplicada','ghost',function(){setS('du')})}
- else{a.appendChild(el('span','font-weight:700;padding:4px 10px;border-radius:6px;'+(s==='nd'?lc.b:lc.a),s==='nd'?'Decisão: não é duplicada':'Decisão: é duplicada'));btn('Desfazer','ghost',function(){setS('p')})}
- var inp=el('input','flex:1;min-width:240px;max-width:520px');inp.type='text';inp.maxLength=200;inp.placeholder='Observação do auditor (opcional)';inp.value=(DEC[g.key]&&DEC[g.key].obs)||'';inp.setAttribute('aria-label','Observação do auditor');
- inp.addEventListener('input',function(){var v=inp.value;DEC[g.key]=DEC[g.key]||{};if(v.trim())DEC[g.key].obs=v;else delete DEC[g.key].obs;if(!DEC[g.key].st&&!DEC[g.key].obs)delete DEC[g.key];saveDEC()});
- a.appendChild(inp);c.appendChild(a);return c}
+ a.appendChild(el('span','color:var(--mute);font-size:13px','Atalho para as pendentes deste grupo:'));
+ function all(v,label,cls){var b=el('button','padding:4px 10px',label);b.type='button';b.className=cls;b.onclick=function(){g.items.forEach(function(r){if(rst(r)==='p')setR(r,v)});draw()};a.appendChild(b)}
+ all('nd','Todas "não é duplicada"','ghost tut');all('du','Todas "é duplicada"','ghost');
+ c.appendChild(a);return c}
+function upd(){var risk=0,pend=0,dn=0,tr=0;CL.forEach(function(g){risk+=riskOf(g);if(st(g)==='p')pend++;g.items.forEach(function(r){tr++;if(rst(r)!=='p')dn++})});
+ var t=$('dptot').textContent;t=t.replace(/\(\d+ com itens pendentes\)/,'('+pend+' com itens pendentes)').replace(/\d+ de \d+ despesas já decididas/,dn+' de '+tr+' despesas já decididas').replace(/R\$ [\d.,]+/,'R$ '+fmt(risk));$('dptot').textContent=t}
 $('dpmo').onclick=function(){SHOWN=Math.min(SHOWN+PAGE,VIEW.length);paintList()};
 $('dpq').addEventListener('input',function(){SHOWN=0;draw()});
 $('dprec').addEventListener('change',function(){SHOWN=0;draw()});
 $('dplf').onclick=function(){LV={};STF={};$('dpq').value='';$('dprec').checked=false;SHOWN=0;draw()};
-$('dpbulk').onclick=function(){var n=0;CL.forEach(function(g){if(g.rec&&st(g)==='p'){DEC[g.key]=DEC[g.key]||{};DEC[g.key].st='nd';n++}});saveDEC();err(n?n+' grupo(s) recorrente(s) marcado(s) como "Não é duplicada". Dá para desfazer em cada grupo.':'Não há grupos recorrentes pendentes.');draw()};
+$('dpbulk').onclick=function(){var n=0;var m=0;CL.forEach(function(g){if(g.rec){var f=false;g.items.forEach(function(r){if(rst(r)==='p'){setR(r,'nd');m++;f=true}});if(f)n++}});err(n?m+' despesa(s) de '+n+' grupo(s) recorrente(s) marcada(s) como "Não é duplicada". Dá para desfazer em cada despesa.':'Não há despesas recorrentes pendentes.');draw()};
 $('dplc').onclick=function(){var b=$('dplc');
  if(armed){clearTimeout(armed);armed=null;DEC={};try{localStorage.removeItem(LSK)}catch(e){}b.textContent='Limpar decisões e observações';draw();return}
  b.textContent='Clique de novo para apagar TODAS as decisões';armed=setTimeout(function(){armed=null;b.textContent='Limpar decisões e observações'},4000)};
 
 /* ---------- exportar ---------- */
-function decTxt(g){var s=st(g);return s==='nd'?'Não é duplicada':s==='du'?'É duplicada':'Pendente'}
-function obsOf(g){return (DEC[g.key]&&DEC[g.key].obs)||''}
+function decTxt(r){var s=rst(r);return s==='nd'?'Não é duplicada':s==='du'?'É duplicada':'Pendente'}
 function filtTxt(){var p=[];['a','m','b'].forEach(function(k){if(LV[k])p.push(LVN[k])});var s=[];if(STF.p)s.push('Pendentes');if(STF.nd)s.push('Não é duplicada');if(STF.du)s.push('É duplicada');
  var r=[];if(p.length)r.push('Nível: '+p.join(', '));if(s.length)r.push('Decisão: '+s.join(', '));if($('dpq').value.trim())r.push('Busca: '+$('dpq').value.trim());if($('dprec').checked)r.push('Só recorrentes');return r.length?r.join(' · '):'Sem filtros (todos os grupos)'}
 function dlErr(r){if(r==='erro'||r==='bloqueado')err(r==='bloqueado'?'A plataforma só libera downloads a quem é da organização do dono do artefato. Use a cópia hospedada do aplicativo.':'Não foi possível baixar o arquivo.')}
 $('dpxl').onclick=async function(){
  if(!VIEW.length){err('Não há grupos para exportar com os filtros atuais.');return}err('');
- var a=[['Grupo','Probabilidade','Motivos','Decisão do auditor','Observação do auditor','Data','Categoria','Descrição','Tipo','Número','Empresa','Valor (R$)','Usuário','Linha no arquivo','Arquivo']];
- VIEW.forEach(function(g){g.items.forEach(function(r){a.push([g.n,LVN[g.lv],g.rs.join(', ')+(g.rec?' (parece recorrente)':''),decTxt(g),obsOf(g),brd(r.dt),r.cat,r.desc,r.tipo,r.num,r.emp,r.v/100,r.user,r.line,r.f])})});
+ var a=[['Grupo','Probabilidade','Motivos','Decisão do auditor (por despesa)','Observação do auditor','Data','Categoria','Descrição','Tipo','Número','Empresa','Valor (R$)','Usuário','Linha no arquivo','Arquivo']];
+ VIEW.forEach(function(g){g.items.forEach(function(r){a.push([g.n,LVN[g.lv],g.rs.join(', ')+(g.rec?' (parece recorrente)':''),decTxt(r),robs(r),brd(r.dt),r.cat,r.desc,r.tipo,r.num,r.emp,r.v/100,r.user,r.line,r.f])})});
  var ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=[{wch:7},{wch:13},{wch:40},{wch:18},{wch:40},{wch:11},{wch:26},{wch:60},{wch:11},{wch:12},{wch:28},{wch:13},{wch:30},{wch:10},{wch:30}];
  for(var i=1;i<a.length;i++){var c=ws['L'+(i+1)];if(c&&typeof c.v==='number')c.z='#,##0.00'}
  ws['!autofilter']={ref:'A1:O'+a.length};
- var c3={p:0,nd:0,du:0};VIEW.forEach(function(g){c3[st(g)]++});
- var rs=[['Análise de despesas duplicadas - Auditoria'],[''],['Arquivos',FILES.map(function(f){return f.name}).join(' | ')],['Despesas analisadas',ROWS.length],['Grupos exportados',VIEW.length],['Pendentes',c3.p],['Não é duplicada',c3.nd],['É duplicada',c3.du],['Filtros',filtTxt()],['Gerado em',today()]];
+ var c3={p:0,nd:0,du:0};VIEW.forEach(function(g){g.items.forEach(function(r){c3[rst(r)]++})});
+ var rs=[['Análise de despesas duplicadas - Auditoria'],[''],['Arquivos',FILES.map(function(f){return f.name}).join(' | ')],['Despesas analisadas',ROWS.length],['Grupos exportados',VIEW.length],['Despesas pendentes',c3.p],['Despesas "não é duplicada"',c3.nd],['Despesas "é duplicada"',c3.du],['Filtros',filtTxt()],['Gerado em',today()]];
  var w2=XLSX.utils.aoa_to_sheet(rs);w2['!cols']=[{wch:24},{wch:80}];
  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Duplicidades');XLSX.utils.book_append_sheet(wb,w2,'Resumo');
  dlErr(await window.baixarArquivo('Despesas_duplicadas_'+today()+'.xlsx',new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'}))))};
@@ -2467,23 +2480,23 @@ $('dppd').onclick=async function(){
  var b=$('dppd'),o=b.textContent;b.textContent='Gerando PDF…';b.disabled=true;
  try{
   var P=PDFLib,doc=await P.PDFDocument.create(),f=await doc.embedFont(P.StandardFonts.Helvetica),fb=await doc.embedFont(P.StandardFonts.HelveticaBold);
-  var W=842,H=595,M=28,FS=7.5,LH=9.2,col=[{t:'Data',w:48},{t:'Categoria',w:110},{t:'Descrição',w:300},{t:'Nº',w:60},{t:'Empresa',w:130},{t:'Valor',w:62,r:1},{t:'Linha',w:30}];
+  var W=842,H=595,M=28,FS=7.5,LH=9.2,col=[{t:'Data',w:48},{t:'Categoria',w:80},{t:'Descrição',w:210},{t:'Nº',w:52},{t:'Empresa',w:90},{t:'Valor',w:56,r:1},{t:'Decisão',w:62},{t:'Observação',w:154}];
   var x0=[],acc=M;col.forEach(function(c){x0.push(acc);acc+=c.w});
   var ink=P.rgb(.1,.1,.12),mute=P.rgb(.4,.4,.45),navy=P.rgb(.12,.31,.47);
   var page=doc.addPage([W,H]),y=H-M;
   page.drawText('Análise de despesas duplicadas - Auditoria',{x:M,y:y-12,size:14,font:fb,color:navy});y-=26;
-  var c3={p:0,nd:0,du:0};VIEW.forEach(function(g){c3[st(g)]++});
-  ['Arquivos: '+FILES.map(function(x){return x.name}).join(' | '),'Despesas analisadas: '+ROWS.length+'   Grupos: '+VIEW.length+' (pendentes '+c3.p+', não é duplicada '+c3.nd+', é duplicada '+c3.du+')','Filtros: '+filtTxt(),'Gerado em '+today()+' pelo Aplicativos Tesouraria ALM'].forEach(function(t){wrapTxt(t,f,8,W-2*M).forEach(function(ln){page.drawText(ln,{x:M,y:y-8,size:8,font:f,color:mute});y-=10.5})});y-=8;
+  var c3={p:0,nd:0,du:0};VIEW.forEach(function(g){g.items.forEach(function(r){c3[rst(r)]++})});
+  ['Arquivos: '+FILES.map(function(x){return x.name}).join(' | '),'Despesas analisadas: '+ROWS.length+'   Grupos: '+VIEW.length+' · despesas: pendentes '+c3.p+', não é duplicada '+c3.nd+', é duplicada '+c3.du,'Filtros: '+filtTxt(),'Gerado em '+today()+' pelo Aplicativos Tesouraria ALM'].forEach(function(t){wrapTxt(t,f,8,W-2*M).forEach(function(ln){page.drawText(ln,{x:M,y:y-8,size:8,font:f,color:mute});y-=10.5})});y-=8;
   function need(h){if(y-h<M+14){page=doc.addPage([W,H]);y=H-M}}
   VIEW.forEach(function(g){
-   var head='Grupo '+g.n+' - Probabilidade '+LVN[g.lv]+' - '+g.rs.join(', ')+(g.rec?' - parece recorrente':'')+' - Decisão: '+decTxt(g)+(obsOf(g)?' - Obs.: '+obsOf(g):'');
+   var head='Grupo '+g.n+' - Probabilidade '+LVN[g.lv]+' - '+g.rs.join(', ')+(g.rec?' - parece recorrente':'');
    var hl=wrapTxt(head,fb,8,W-2*M-8),bh=hl.length*10+6;need(bh+LH*3+6);
-   var bg=st(g)==='nd'?P.rgb(.86,.95,.87):st(g)==='du'?P.rgb(.98,.84,.84):P.rgb(.9,.93,.97);
+   var bg=P.rgb(.9,.93,.97);
    page.drawRectangle({x:M,y:y-bh,width:acc-M,height:bh,color:bg});
    hl.forEach(function(ln,k){page.drawText(ln,{x:M+4,y:y-10-k*10,size:8,font:fb,color:ink})});y-=bh;
    g.items.forEach(function(r){
-    var cells=[brd(r.dt),r.cat,r.desc,r.num,r.emp,fmt(r.v),String(r.line)],ls=cells.map(function(t,i){return wrapTxt(t,f,FS,col[i].w-6)}),n=Math.max.apply(null,ls.map(function(a){return a.length})),h=n*LH+3;
-    need(h);
+    var cells=[brd(r.dt),r.cat,r.desc,r.num,r.emp,fmt(r.v),decTxt(r),robs(r)],ls=cells.map(function(t,i){return wrapTxt(t,f,FS,col[i].w-6)}),n=Math.max.apply(null,ls.map(function(a){return a.length})),h=n*LH+3;
+    need(h);var sr=rst(r);if(sr!=='p')page.drawRectangle({x:M,y:y-h,width:acc-M,height:h,color:sr==='nd'?P.rgb(.86,.95,.87):P.rgb(.98,.84,.84)});
     ls.forEach(function(a,i){a.forEach(function(ln,k){var wd=f.widthOfTextAtSize(ln,FS);page.drawText(ln,{x:col[i].r?x0[i]+col[i].w-wd-3:x0[i]+3,y:y-LH*(k+1)+1.5,size:FS,font:f,color:ink})})});
     page.drawLine({start:{x:M,y:y-h},end:{x:acc,y:y-h},thickness:.3,color:P.rgb(.8,.82,.86)});y-=h});
    y-=8});
