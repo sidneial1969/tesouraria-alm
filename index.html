@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">74</span><br>Atualizado em <span id="upd">16/12/2026 11:34</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">75</span><br>Atualizado em <span id="upd">16/12/2026 11:46</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -598,7 +598,39 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <div id="pum">
 <h1>Auditoria</h1>
 <p class="lead">Escolha a ferramenta de auditoria.</p>
-<div class="drops"><button type="button" class="ghost bank" id="aub"><b style="display:block;font-size:16px;margin-bottom:4px">Análise de extratos</b><small style="color:var(--mute)">Junta extratos em uma lista por data, com filtros, comentários do auditor e exportação em Excel ou PDF.</small></button></div>
+<div class="drops"><button type="button" class="ghost bank" id="aub"><b style="display:block;font-size:16px;margin-bottom:4px">Análise de extratos</b><small style="color:var(--mute)">Junta extratos em uma lista por data, com filtros, comentários do auditor e exportação em Excel ou PDF.</small></button><button type="button" class="ghost bank" id="adb"><b style="display:block;font-size:16px;margin-bottom:4px">Análise de despesas duplicadas</b><small style="color:var(--mute)">Compara valor, número da nota e descrição do relatório de despesas e aponta possíveis duplicidades, com decisão e observação do auditor.</small></button></div>
+</div>
+<div id="pds" class="hide">
+<div class="row" style="margin-top:0"><button type="button" class="ghost back" id="adv">← Voltar</button></div>
+<h1>Análise de despesas duplicadas</h1>
+<p class="lead">Envie o relatório de despesas (Excel). O módulo compara o <b>valor</b> (coluna J), o <b>número da nota</b> (coluna H) e a <b>descrição</b> (coluna F) e monta grupos de despesas suspeitas de duplicidade. Para cada grupo, o auditor pode dizer que <b>não é duplicada</b> (por exemplo zelador, tarifa bancária ou seguro, que repetem o valor todo mês) e escrever uma observação.</p>
+<label class="drop" id="dpd"><b>Relatório de despesas (1 ou 2 arquivos)</b><small>Arraste aqui ou clique para escolher. Aceita .xlsx, .xls e .csv</small><span class="fn" id="dpfn">Nenhum arquivo</span><input type="file" id="dpf" accept=".xlsx,.xls,.csv" multiple></label>
+<div id="dpfl" class="sum" style="margin-top:8px"></div>
+<div id="dper" class="err hide" role="alert"></div>
+<div id="dprs" class="hide">
+<div id="dptot" role="status" style="font-weight:600;margin:14px 0 6px"></div>
+<div class="sum" id="dplv" style="margin-top:6px"></div>
+<div class="sum" id="dpst" style="margin-top:6px"></div>
+<div class="row" style="align-items:flex-end;gap:12px;margin-top:6px">
+<div><label class="lbl" for="dpq" style="margin:0 0 4px">Procurar (descrição, empresa, nº)</label><input type="text" id="dpq" style="max-width:260px" placeholder="ex.: bradesco, 1147385"></div>
+<label style="display:flex;gap:6px;align-items:center;padding:9px 0"><input type="checkbox" id="dprec"> Só os que parecem despesa recorrente</label>
+<button type="button" class="ghost" id="dplf">Limpar filtros</button>
+</div>
+<div class="row" style="align-items:center;margin-top:10px">
+<button type="button" id="dpxl">Baixar Excel (XLSX)</button>
+<button type="button" id="dppd">Baixar PDF</button>
+<button type="button" class="ghost tut" id="dpbulk">Marcar os recorrentes pendentes como "Não é duplicada"</button>
+<button type="button" class="ghost" id="dplc">Limpar decisões e observações</button>
+</div>
+<div id="dpls" style="margin-top:14px"></div>
+<div class="row"><button type="button" class="ghost hide" id="dpmo">Mostrar mais</button></div>
+<div class="notes" style="margin-top:16px"><b>Como funciona</b><ul>
+<li><b>Alta:</b> mesmo valor e mesmo número de nota, em datas próximas. <b>Média:</b> mesmo valor com descrição parecida, ou mesma nota com valor diferente. <b>Baixa:</b> mesmo valor e mesma empresa em datas muito próximas.</li>
+<li>Quando o valor se repete em meses diferentes (período diferente na descrição ou datas distantes), o módulo avisa que <b>parece despesa recorrente</b>, como zelador, tarifa, seguro, internet ou energia. É só uma sugestão: quem decide é o auditor.</li>
+<li>Botões de cada grupo: <b>Não é duplicada</b> ou <b>É duplicada</b>. Dá para desfazer. A observação é opcional.</li>
+<li>As decisões e observações ficam salvas neste navegador e voltam quando o mesmo relatório é enviado de novo. A exportação leva os grupos, as decisões e as observações. Nada é enviado a ninguém.</li>
+</ul></div>
+</div>
 </div>
 <div id="pus" class="hide">
 <div class="row" style="margin-top:0"><button type="button" class="ghost back" id="auv">← Voltar</button></div>
@@ -1816,7 +1848,7 @@ var MOD=[
  {id:'imp',t:'Importação de bancos',i:'imp',s:['Bradesco','Sicredi'],tb:[5,5]},
  {id:'pdf',t:'PDFs das igrejas',i:'pdf',s:['Juntar e analisar os PDFs','Analisar PDFs já juntados','Comparar com o balancete AASI'],tb:[6,6,6]},
  {id:'ana',t:'Análise de despesas e transferências',i:'an',s:['Pagamento de despesa com aplicação','Aplicação com caixa fixo'],tb:[7,7]},
- {id:'aud',t:'Auditoria',i:'aud',s:['Análise de extratos'],tb:[8]},
+ {id:'aud',t:'Auditoria',i:'aud',s:['Análise de extratos','Análise de despesas duplicadas'],tb:[8,8]},
  {id:'fer',t:'Ferramentas',i:'tool',s:['Limpar números','Ler QR Code / código de barras'],tb:[2,3]}
 ];
 var cur={m:'conc',s:0},open={conc:true};
@@ -1830,7 +1862,7 @@ function go(m,j){
   else{if(!vis('pis')){if(vis('pib'))$('ibv').click();$('ibsc').click()}}
  }
  if(m==='pdf')$('sj'+(j+1)).click();
- if(m==='aud'){if(!vis('pus'))$('aub').click()}
+ if(m==='aud'){if(j===0){if(vis('pds'))$('adv').click();if(!vis('pus'))$('aub').click()}else{if(vis('pus'))$('auv').click();if(!vis('pds'))$('adb').click()}}
  if(m==='ana'){if(j===0){if(vis('pcs'))$('acv').click();if(!vis('pas'))$('asb').click()}else{if(vis('pas'))$('asv').click();if(!vis('pcs'))$('acb').click()}}
  cur={m:m,s:j};open={};open[m]=true;draw();
  $('shell').classList.remove('drawer');
@@ -2206,6 +2238,269 @@ $('xtf').addEventListener('change',function(e){var fs=e.target.files;addFiles(fs
 $('aub').onclick=function(){$('pum').classList.add('hide');$('pus').classList.remove('hide')};
 $('auv').onclick=function(){$('pus').classList.add('hide');$('pum').classList.remove('hide')};
 window.XTR={parseText:parseText,parseGrid:parseGrid,classify:classify,rows:function(){return ROWS}};
+})();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var FILES=[],ROWS=[],CL=[],VIEW=[],SHOWN=0,PAGE=60,LV={},STF={},DEC={},DUPS=0,LSK='tesALM.duplicadas.v1',armed=null,tmr=null;
+var LVN={a:'Alta',m:'Média',b:'Baixa'},LVO={a:3,m:2,b:1};
+try{var sv=localStorage.getItem(LSK);if(sv)DEC=JSON.parse(sv)||{}}catch(e){DEC={}}
+function flushDEC(){clearTimeout(tmr);try{localStorage.setItem(LSK,JSON.stringify(DEC))}catch(e){}}
+function saveDEC(){clearTimeout(tmr);tmr=setTimeout(flushDEC,400)}
+window.addEventListener('pagehide',flushDEC);
+function nz(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function fmt(c){return (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function err(m){var e=$('dper');e.textContent=m||'';e.classList.toggle('hide',!m)}
+function brd(iso){return iso?iso.slice(8)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):''}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+function ptNum(v){
+ if(typeof v==='number')return isFinite(v)?Math.round(v*100):null;
+ var s=String(v==null?'':v).replace(/R\$/g,'').replace(/\s/g,'');if(!s)return null;
+ var neg=/^-|^\(.*\)$/.test(s);s=s.replace(/[()\-]/g,'');
+ if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ var x=parseFloat(s);if(!isFinite(x))return null;return Math.round(x*100)*(neg?-1:1)}
+function dateISO(v){
+ function iso(y,m,d){y=+y;m=+m;d=+d;if(y<1990||y>2100||m<1||m>12||d<1||d>31)return '';return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
+ if(v instanceof Date&&!isNaN(v))return iso(v.getFullYear(),v.getMonth()+1,v.getDate());
+ if(typeof v==='number'&&v>20000&&v<80000){var d=new Date(Math.round((v-25569)*86400000));return iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+ var s=String(v==null?'':v).trim(),m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);if(m)return iso(m[3],m[2],m[1]);
+ m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return iso(m[1],m[2],m[3]);return ''}
+function str(v){if(v===null||v===undefined)return '';if(typeof v==='number')return String(Math.round(v)===v?v:v);return String(v).trim()}
+
+/* ---------- leitura ---------- */
+function mapHdr(cells){
+ var c=cells.map(function(x){return nz(x).replace(/:$/,'')});
+ function f(re){for(var i=0;i<c.length;i++)if(c[i]&&re.test(c[i]))return i;return -1}
+ var M={desc:f(/^descri/),val:f(/^valor/),num:f(/^(numero|n[o°º]?\.?)$/),emp:f(/^(empresa|fornecedor)/),cat:f(/^nome da categoria|^categoria/),tipo:f(/^tipo/),
+  dt:f(/^data$/),dte:f(/^data do evento/),user:f(/^nome do usuario|^usuario/),igr:f(/^nome da igreja|^igreja/),dep:f(/^departamento/),cod:f(/^codigo$/)};
+ return (M.desc>=0&&M.val>=0)?M:null}
+function parseGrid(rows){
+ var M=null,h=-1;for(var i=0;i<Math.min(rows.length,15);i++){var m=mapHdr(rows[i]);if(m){M=m;h=i;break}}
+ var fb=false;
+ if(!M){fb=true;M={cod:0,igr:1,dep:2,cat:4,desc:5,tipo:6,num:7,emp:8,val:9,user:11,dte:12,dt:13};h=0;
+  if(rows.length&&ptNum(rows[0][9])===null)h=0;else h=-1}
+ var out=[];
+ for(var i=h+1;i<rows.length;i++){var r=rows[i];
+  var v=ptNum(r[M.val]);var d=String(r[M.desc]==null?'':r[M.desc]).replace(/\s+/g,' ').trim();
+  if(v===null||!d)continue;
+  function g(k){return M[k]>=0?str(r[M[k]]):''}
+  var dt=dateISO(M.dt>=0?r[M.dt]:'')||dateISO(M.dte>=0?r[M.dte]:'');
+  out.push({line:i+1,cod:g('cod'),igr:g('igr'),dep:g('dep'),cat:g('cat'),desc:d,tipo:g('tipo'),num:g('num'),emp:g('emp'),v:v,user:g('user'),dt:dt})}
+ return {rows:out,fallback:fb}}
+function readBuf(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error('Não foi possível ler '+f.name))};r.readAsArrayBuffer(f)})}
+async function loadFile(f){
+ if(!window.XLSX)throw new Error('A biblioteca de Excel não carregou. Recarregue a página.');
+ var buf=await readBuf(f),ext=((/\.([a-z0-9]+)$/i.exec(f.name)||[])[1]||'').toLowerCase(),wb;
+ if(ext==='csv'){var t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}wb=XLSX.read(t,{type:'string',raw:true})}
+ else wb=XLSX.read(buf,{type:'array',cellDates:false});
+ var all=[],fb=false;
+ wb.SheetNames.forEach(function(sn){var p=parseGrid(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''}));all=all.concat(p.rows);if(p.fallback&&p.rows.length)fb=true});
+ return {rows:all,fb:fb}}
+async function addFiles(list){
+ err('');var fs=Array.prototype.slice.call(list||[]);if(!fs.length)return;var msgs=[];
+ for(var i=0;i<fs.length;i++){var f=fs[i];
+  if(FILES.some(function(x){return x.name===f.name&&x.size===f.size})){msgs.push(f.name+': já estava na lista.');continue}
+  $('dpfn').textContent='Lendo '+f.name+'…';
+  try{var p=await loadFile(f);
+   if(!p.rows.length){msgs.push(f.name+': não encontrei despesas (preciso das colunas Descrição e Valor). Se o formato for novo, me mande um exemplo.');continue}
+   FILES.push({name:f.name,size:f.size,rows:p.rows});
+   if(p.fb)msgs.push(f.name+': não achei os títulos das colunas; usei as posições padrão (F descrição, H número, J valor).')}
+  catch(e){msgs.push(f.name+': '+(e&&e.message?e.message:'não foi possível ler este arquivo.'))}}
+ if(msgs.length)err(msgs.join(' '));
+ rebuild()}
+
+/* ---------- detecção ---------- */
+var GEN={'':1,'s/n':1,'sn':1,'0':1,'1':1,'-':1,'n/a':1,'sem numero':1};
+var REC=/tarifa|seguro|salario|zelador|telefone|internet|energia|agua|aluguel|taxa|folha|assinatura|mensalidade|contribui|iptu|condominio|plano/;
+function prep(r){
+ var n=nz(r.num);r.nn=(GEN[n]||n.length<2)?'':n;r.en=nz(r.emp);
+ var d=nz(r.desc),t=nz(r.tipo);
+ if(t&&d.indexOf(t)===0)d=d.slice(t.length).trim();
+ if(r.nn&&d.indexOf(r.nn)===0)d=d.slice(r.nn.length).trim();
+ var toks=d.replace(/[^a-z0-9\/ ]/g,' ').split(' ').filter(Boolean),w={},dg={};
+ toks.forEach(function(x){if(/\d/.test(x)){if(!/^\d{6,}$/.test(x))dg[x]=1}else if(x.length>=2)w[x]=1});
+ r.w=w;r.dg=dg;r.id=[r.cod,r.dt,r.v,r.nn,nz(r.desc)].join('|');
+ r.days=r.dt?Date.UTC(+r.dt.slice(0,4),+r.dt.slice(5,7)-1,+r.dt.slice(8))/86400000:null}
+function jac(a,b){var k=Object.keys(a),n=0,u=Object.keys(b).length;if(!k.length&&!u)return 1;k.forEach(function(x){if(b[x])n++});var un=k.length+u-n;return un?n/un:0}
+function sameSet(a,b){var ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(function(x){return b[x]})}
+function dd(a,b){return(a.days===null||b.days===null)?null:Math.abs(a.days-b.days)}
+function rate(a,b){
+ var sv=a.v===b.v,sn=!!a.nn&&a.nn===b.nn,ds=jac(a.w,b.w),se=!!a.en&&a.en===b.en,eb=(!a.en||!b.en),dy=dd(a,b);
+ var per=!sameSet(a.dg,b.dg);var far=dy!==null&&dy>=20;var rec=sv&&(per||far);
+ var res=null;
+ if(sv&&sn)res={l:rec?'m':'a',rs:['Mesmo valor','Mesmo nº da nota']};
+ else if(sv&&ds>=0.7&&(se||eb))res={l:rec?'b':'m',rs:['Mesmo valor','Descrição parecida']};
+ else if(sv&&se&&dy!==null&&dy<=3)res={l:'b',rs:['Mesmo valor','Mesma empresa','Datas próximas']};
+ else if(!sv&&sn&&ds>=0.6&&(se||eb)&&!per&&dy!==null&&dy<=10)res={l:'m',rs:['Mesmo nº da nota','Descrição parecida','Valor diferente']};
+ if(res){res.rec=rec;if(sv&&se&&res.rs.indexOf('Mesma empresa')<0)res.rs.push('Mesma empresa')}
+ return res}
+function detect(rows){
+ var n=rows.length,par=[],bv={},bn={};
+ rows.forEach(function(r,i){(bv[r.v]=bv[r.v]||[]).push(i);if(r.nn)(bn[r.nn]=bn[r.nn]||[]).push(i)});
+ var seen={};
+ function tryp(i,j){var k=i<j?i+'_'+j:j+'_'+i;if(seen[k])return;seen[k]=1;var x=rate(rows[i],rows[j]);if(x)par.push([i,j,x])}
+ [bv,bn].forEach(function(B){Object.keys(B).forEach(function(k){var l=B[k];if(l.length>1&&l.length<400)for(var a=0;a<l.length;a++)for(var b=a+1;b<l.length;b++)tryp(l[a],l[b])})});
+ var p=rows.map(function(_,i){return i});
+ function find(x){while(p[x]!==x){p[x]=p[p[x]];x=p[x]}return x}
+ par.forEach(function(e){var a=find(e[0]),b=find(e[1]);if(a!==b)p[a]=b});
+ var G={};par.forEach(function(e){var r=find(e[0]);(G[r]=G[r]||{m:{},ps:[]});G[r].m[e[0]]=1;G[r].m[e[1]]=1;G[r].ps.push(e[2])});
+ var out=[];
+ Object.keys(G).forEach(function(k){var g=G[k],idx=Object.keys(g.m).map(Number),its=idx.map(function(i){return rows[i]});
+  its.sort(function(a,b){return a.dt<b.dt?-1:a.dt>b.dt?1:a.line-b.line});
+  var lv='b',rs={},allrec=true;
+  g.ps.forEach(function(x){if(LVO[x.l]>LVO[lv])lv=x.l;x.rs.forEach(function(t){rs[t]=1});if(!x.rec)allrec=false});
+  var cats=its.map(function(r){return nz(r.cat+' '+r.desc)}).join(' ');
+  var recSug=allrec||REC.test(cats)&&lv!=='a';
+  var ids=its.map(function(r){return r.id}).sort().join('#'),h=0;for(var c=0;c<ids.length;c++)h=(h*31+ids.charCodeAt(c))|0;
+  var low=its.slice(1).reduce(function(s,r){return s+r.v},0);
+  out.push({items:its,lv:lv,rs:Object.keys(rs),rec:!!recSug,key:'g'+(h>>>0).toString(36)+its.length,risk:low})});
+ out.sort(function(a,b){return LVO[b.lv]-LVO[a.lv]||b.risk-a.risk});
+ out.forEach(function(g,i){g.n=i+1});return out}
+function rebuild(){
+ var cnt={},tot=0,seen={},out=[];
+ FILES.forEach(function(f){f.rows.forEach(function(r){prep(r);r.f=f.name;var k=r.id+'|'+r.cat+'|'+r.emp+'|'+r.user;var o=(cnt[k]=cnt[k]||{});o[f.name]=(o[f.name]||0)+1})});
+ var allow={};Object.keys(cnt).forEach(function(k){allow[k]=Math.max.apply(null,Object.keys(cnt[k]).map(function(n){return cnt[k][n]}))});
+ FILES.forEach(function(f){f.rows.forEach(function(r){tot++;var k=r.id+'|'+r.cat+'|'+r.emp+'|'+r.user;if((seen[k]||0)>=allow[k])return;seen[k]=(seen[k]||0)+1;out.push(r)})});
+ DUPS=tot-out.length;ROWS=out;CL=detect(out);SHOWN=0;draw()}
+
+/* ---------- tela ---------- */
+function st(g){return (DEC[g.key]&&DEC[g.key].st)||'p'}
+function drawFiles(){
+ var b=$('dpfl');b.textContent='';
+ FILES.forEach(function(f,i){var s=document.createElement('span');s.className='chip';s.textContent=f.name+' · '+f.rows.length+' despesas ';
+  var x=document.createElement('button');x.type='button';x.className='ghost';x.textContent='Remover';x.style.cssText='padding:1px 8px;font-size:.8em;margin-left:6px';x.onclick=function(){FILES.splice(i,1);rebuild()};s.appendChild(x);b.appendChild(s)});
+ $('dpfn').textContent=FILES.length?FILES.length+' arquivo(s) carregado(s). Clique ou arraste para adicionar mais.':'Nenhum arquivo'}
+function chs(on){return 'cursor:pointer;font:inherit;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid '+(on?'var(--navy)':'var(--line)')+';background:'+(on?'var(--navy)':'var(--panel)')+';color:'+(on?'var(--navy-ink)':'var(--ink)')}
+function passBase(g){
+ var q=nz($('dpq').value);
+ if(q&&!g.items.some(function(r){return nz(r.desc+' '+r.emp+' '+r.num).indexOf(q)>=0}))return false;
+ if($('dprec').checked&&!g.rec)return false;return true}
+function mkChip(parent,label,on,fn,pressed){var b=document.createElement('button');b.type='button';b.style.cssText=chs(on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=label;b.onclick=fn;parent.appendChild(b)}
+function draw(){
+ drawFiles();var has=ROWS.length>0;$('dprs').classList.toggle('hide',!has);if(!has)return;
+ var base=CL.filter(passBase);
+ var lc={a:0,m:0,b:0},sc={p:0,nd:0,du:0};
+ base.forEach(function(g){lc[g.lv]++});
+ var anyL=!!(LV.a||LV.m||LV.b),anyS=!!(STF.p||STF.nd||STF.du);
+ var b2=base.filter(function(g){return !anyL||LV[g.lv]});b2.forEach(function(g){sc[st(g)==='p'?'p':st(g)]++});
+ VIEW=b2.filter(function(g){return !anyS||STF[st(g)]});
+ var lv=$('dplv');lv.textContent='';
+ mkChip(lv,'Todos os níveis ('+base.length+')',!anyL,function(){LV={};SHOWN=0;draw()});
+ ['a','m','b'].forEach(function(k){mkChip(lv,LVN[k]+' ('+lc[k]+')',!!LV[k],function(){LV[k]=!LV[k];SHOWN=0;draw()})});
+ var sb=$('dpst');sb.textContent='';
+ mkChip(sb,'Todas as decisões ('+b2.length+')',!anyS,function(){STF={};SHOWN=0;draw()});
+ [['p','Pendentes'],['nd','Não é duplicada'],['du','É duplicada']].forEach(function(x){mkChip(sb,x[1]+' ('+sc[x[0]]+')',!!STF[x[0]],function(){STF[x[0]]=!STF[x[0]];SHOWN=0;draw()})});
+ var risk=0,pend=0;CL.forEach(function(g){var s=st(g);if(s!=='nd'){risk+=g.risk}if(s==='p')pend++});
+ var p0=ROWS.map(function(r){return r.dt}).filter(Boolean).sort();
+ $('dptot').textContent=ROWS.length+' despesas analisadas'+(p0.length?' ('+brd(p0[0])+' a '+brd(p0[p0.length-1])+')':'')+' · '+CL.length+' grupos suspeitos ('+pend+' pendentes) · Valor possivelmente duplicado (sem o 1º de cada grupo, exceto os "não duplicados"): R$ '+fmt(risk)+(DUPS?' · '+DUPS+' linha(s) repetida(s) entre arquivos contada(s) uma vez':'');
+ SHOWN=Math.min(Math.max(SHOWN,PAGE),VIEW.length);paintList()}
+function el(t,css,txt){var e=document.createElement(t);if(css)e.style.cssText=css;if(txt!==undefined)e.textContent=txt;return e}
+function paintList(){
+ var box=$('dpls');box.textContent='';var fr=document.createDocumentFragment();
+ if(!VIEW.length){fr.appendChild(el('p','color:var(--mute)',CL.length?'Nenhum grupo com os filtros atuais.':'Nenhuma duplicidade suspeita encontrada neste relatório.'))}
+ for(var i=0;i<SHOWN;i++)fr.appendChild(card(VIEW[i]));
+ box.appendChild(fr);var mo=$('dpmo');mo.classList.toggle('hide',SHOWN>=VIEW.length);mo.textContent='Mostrar mais ('+(VIEW.length-SHOWN)+' grupos restantes)'}
+function card(g){
+ var s=st(g),c=el('div','border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;margin:0 0 12px');
+ var h=el('div','display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px');
+ h.appendChild(el('b','','Grupo '+g.n));
+ var lc={a:'background:var(--dfbg);color:var(--dffg)',m:'background:var(--nfbg);color:var(--nffg)',b:'background:var(--okbg);color:var(--okfg)'};
+ h.appendChild(el('span','padding:2px 10px;border-radius:6px;font-weight:600;'+lc[g.lv],'Probabilidade '+LVN[g.lv]));
+ g.rs.forEach(function(t){h.appendChild(el('span','padding:2px 8px;border-radius:6px;border:1px solid var(--line);font-size:12px',t))});
+ if(g.rec)h.appendChild(el('span','padding:2px 8px;border-radius:6px;background:var(--nfbg);color:var(--nffg);font-size:12px;font-weight:600','Parece despesa recorrente'));
+ c.appendChild(h);
+ var w=el('div','overflow-x:auto'),t=document.createElement('table');
+ var th=document.createElement('tr');['Data','Categoria','Descrição','Nº','Empresa','Valor','Usuário'].forEach(function(x,k){th.appendChild(el('th',k===5?'text-align:right':'',x))});
+ var hd=document.createElement('thead');hd.appendChild(th);t.appendChild(hd);var tb=document.createElement('tbody');
+ g.items.forEach(function(r){var tr=document.createElement('tr');
+  [brd(r.dt),r.cat,r.desc,r.num,r.emp,fmt(r.v),r.user.replace(/\s*\(\d+\)$/,'')].forEach(function(x,k){var d=el('td',k===2?'white-space:normal;min-width:260px':(k===5?'text-align:right;white-space:nowrap':''),x);tr.appendChild(d)});tb.appendChild(tr)});
+ t.appendChild(tb);w.appendChild(t);c.appendChild(w);
+ if(g.rec&&s==='p')c.appendChild(el('div','margin-top:8px;color:var(--mute);font-size:13px','Sugestão: o valor se repete em períodos diferentes. Se for um custo fixo (zelador, tarifa, seguro, internet), marque "Não é duplicada".'));
+ var a=el('div','display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px');
+ function btn(label,cls,fn){var b=el('button','',label);b.type='button';b.className=cls;b.onclick=fn;a.appendChild(b)}
+ function setS(v){if(v==='p')delete DEC[g.key];else{DEC[g.key]=DEC[g.key]||{};DEC[g.key].st=v}if(DEC[g.key]&&!DEC[g.key].st&&!DEC[g.key].obs)delete DEC[g.key];saveDEC();draw()}
+ if(s==='p'){btn('Não é duplicada','ghost tut',function(){setS('nd')});btn('É duplicada','ghost',function(){setS('du')})}
+ else{a.appendChild(el('span','font-weight:700;padding:4px 10px;border-radius:6px;'+(s==='nd'?lc.b:lc.a),s==='nd'?'Decisão: não é duplicada':'Decisão: é duplicada'));btn('Desfazer','ghost',function(){setS('p')})}
+ var inp=el('input','flex:1;min-width:240px;max-width:520px');inp.type='text';inp.maxLength=200;inp.placeholder='Observação do auditor (opcional)';inp.value=(DEC[g.key]&&DEC[g.key].obs)||'';inp.setAttribute('aria-label','Observação do auditor');
+ inp.addEventListener('input',function(){var v=inp.value;DEC[g.key]=DEC[g.key]||{};if(v.trim())DEC[g.key].obs=v;else delete DEC[g.key].obs;if(!DEC[g.key].st&&!DEC[g.key].obs)delete DEC[g.key];saveDEC()});
+ a.appendChild(inp);c.appendChild(a);return c}
+$('dpmo').onclick=function(){SHOWN=Math.min(SHOWN+PAGE,VIEW.length);paintList()};
+$('dpq').addEventListener('input',function(){SHOWN=0;draw()});
+$('dprec').addEventListener('change',function(){SHOWN=0;draw()});
+$('dplf').onclick=function(){LV={};STF={};$('dpq').value='';$('dprec').checked=false;SHOWN=0;draw()};
+$('dpbulk').onclick=function(){var n=0;CL.forEach(function(g){if(g.rec&&st(g)==='p'){DEC[g.key]=DEC[g.key]||{};DEC[g.key].st='nd';n++}});saveDEC();err(n?n+' grupo(s) recorrente(s) marcado(s) como "Não é duplicada". Dá para desfazer em cada grupo.':'Não há grupos recorrentes pendentes.');draw()};
+$('dplc').onclick=function(){var b=$('dplc');
+ if(armed){clearTimeout(armed);armed=null;DEC={};try{localStorage.removeItem(LSK)}catch(e){}b.textContent='Limpar decisões e observações';draw();return}
+ b.textContent='Clique de novo para apagar TODAS as decisões';armed=setTimeout(function(){armed=null;b.textContent='Limpar decisões e observações'},4000)};
+
+/* ---------- exportar ---------- */
+function decTxt(g){var s=st(g);return s==='nd'?'Não é duplicada':s==='du'?'É duplicada':'Pendente'}
+function obsOf(g){return (DEC[g.key]&&DEC[g.key].obs)||''}
+function filtTxt(){var p=[];['a','m','b'].forEach(function(k){if(LV[k])p.push(LVN[k])});var s=[];if(STF.p)s.push('Pendentes');if(STF.nd)s.push('Não é duplicada');if(STF.du)s.push('É duplicada');
+ var r=[];if(p.length)r.push('Nível: '+p.join(', '));if(s.length)r.push('Decisão: '+s.join(', '));if($('dpq').value.trim())r.push('Busca: '+$('dpq').value.trim());if($('dprec').checked)r.push('Só recorrentes');return r.length?r.join(' · '):'Sem filtros (todos os grupos)'}
+function dlErr(r){if(r==='erro'||r==='bloqueado')err(r==='bloqueado'?'A plataforma só libera downloads a quem é da organização do dono do artefato. Use a cópia hospedada do aplicativo.':'Não foi possível baixar o arquivo.')}
+$('dpxl').onclick=async function(){
+ if(!VIEW.length){err('Não há grupos para exportar com os filtros atuais.');return}err('');
+ var a=[['Grupo','Probabilidade','Motivos','Decisão do auditor','Observação do auditor','Data','Categoria','Descrição','Tipo','Número','Empresa','Valor (R$)','Usuário','Linha no arquivo','Arquivo']];
+ VIEW.forEach(function(g){g.items.forEach(function(r){a.push([g.n,LVN[g.lv],g.rs.join(', ')+(g.rec?' (parece recorrente)':''),decTxt(g),obsOf(g),brd(r.dt),r.cat,r.desc,r.tipo,r.num,r.emp,r.v/100,r.user,r.line,r.f])})});
+ var ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=[{wch:7},{wch:13},{wch:40},{wch:18},{wch:40},{wch:11},{wch:26},{wch:60},{wch:11},{wch:12},{wch:28},{wch:13},{wch:30},{wch:10},{wch:30}];
+ for(var i=1;i<a.length;i++){var c=ws['L'+(i+1)];if(c&&typeof c.v==='number')c.z='#,##0.00'}
+ ws['!autofilter']={ref:'A1:O'+a.length};
+ var c3={p:0,nd:0,du:0};VIEW.forEach(function(g){c3[st(g)]++});
+ var rs=[['Análise de despesas duplicadas - Auditoria'],[''],['Arquivos',FILES.map(function(f){return f.name}).join(' | ')],['Despesas analisadas',ROWS.length],['Grupos exportados',VIEW.length],['Pendentes',c3.p],['Não é duplicada',c3.nd],['É duplicada',c3.du],['Filtros',filtTxt()],['Gerado em',today()]];
+ var w2=XLSX.utils.aoa_to_sheet(rs);w2['!cols']=[{wch:24},{wch:80}];
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Duplicidades');XLSX.utils.book_append_sheet(wb,w2,'Resumo');
+ dlErr(await window.baixarArquivo('Despesas_duplicadas_'+today()+'.xlsx',new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'}))))};
+function san(s){return String(s==null?'':s).replace(/[^\x20-\x7e\xa0-\xff]/g,'?')}
+function wrapTxt(txt,font,size,maxW){
+ var words=san(txt).split(/\s+/).filter(Boolean),lines=[],cur='';
+ function w(s){return font.widthOfTextAtSize(s,size)}
+ words.forEach(function(wd){
+  while(w(wd)>maxW){var k=wd.length;while(k>1&&w(wd.slice(0,k))>maxW)k--;if(cur){lines.push(cur);cur=''}lines.push(wd.slice(0,k));wd=wd.slice(k)}
+  var t=cur?cur+' '+wd:wd;if(w(t)<=maxW)cur=t;else{if(cur)lines.push(cur);cur=wd}});
+ if(cur)lines.push(cur);return lines.length?lines:['']}
+$('dppd').onclick=async function(){
+ if(!VIEW.length){err('Não há grupos para exportar com os filtros atuais.');return}err('');
+ if(!window.PDFLib){err('A biblioteca de PDF não carregou. Recarregue a página.');return}
+ var b=$('dppd'),o=b.textContent;b.textContent='Gerando PDF…';b.disabled=true;
+ try{
+  var P=PDFLib,doc=await P.PDFDocument.create(),f=await doc.embedFont(P.StandardFonts.Helvetica),fb=await doc.embedFont(P.StandardFonts.HelveticaBold);
+  var W=842,H=595,M=28,FS=7.5,LH=9.2,col=[{t:'Data',w:48},{t:'Categoria',w:110},{t:'Descrição',w:300},{t:'Nº',w:60},{t:'Empresa',w:130},{t:'Valor',w:62,r:1},{t:'Linha',w:30}];
+  var x0=[],acc=M;col.forEach(function(c){x0.push(acc);acc+=c.w});
+  var ink=P.rgb(.1,.1,.12),mute=P.rgb(.4,.4,.45),navy=P.rgb(.12,.31,.47);
+  var page=doc.addPage([W,H]),y=H-M;
+  page.drawText('Análise de despesas duplicadas - Auditoria',{x:M,y:y-12,size:14,font:fb,color:navy});y-=26;
+  var c3={p:0,nd:0,du:0};VIEW.forEach(function(g){c3[st(g)]++});
+  ['Arquivos: '+FILES.map(function(x){return x.name}).join(' | '),'Despesas analisadas: '+ROWS.length+'   Grupos: '+VIEW.length+' (pendentes '+c3.p+', não é duplicada '+c3.nd+', é duplicada '+c3.du+')','Filtros: '+filtTxt(),'Gerado em '+today()+' pelo Aplicativos Tesouraria ALM'].forEach(function(t){wrapTxt(t,f,8,W-2*M).forEach(function(ln){page.drawText(ln,{x:M,y:y-8,size:8,font:f,color:mute});y-=10.5})});y-=8;
+  function need(h){if(y-h<M+14){page=doc.addPage([W,H]);y=H-M}}
+  VIEW.forEach(function(g){
+   var head='Grupo '+g.n+' - Probabilidade '+LVN[g.lv]+' - '+g.rs.join(', ')+(g.rec?' - parece recorrente':'')+' - Decisão: '+decTxt(g)+(obsOf(g)?' - Obs.: '+obsOf(g):'');
+   var hl=wrapTxt(head,fb,8,W-2*M-8),bh=hl.length*10+6;need(bh+LH*3+6);
+   var bg=st(g)==='nd'?P.rgb(.86,.95,.87):st(g)==='du'?P.rgb(.98,.84,.84):P.rgb(.9,.93,.97);
+   page.drawRectangle({x:M,y:y-bh,width:acc-M,height:bh,color:bg});
+   hl.forEach(function(ln,k){page.drawText(ln,{x:M+4,y:y-10-k*10,size:8,font:fb,color:ink})});y-=bh;
+   g.items.forEach(function(r){
+    var cells=[brd(r.dt),r.cat,r.desc,r.num,r.emp,fmt(r.v),String(r.line)],ls=cells.map(function(t,i){return wrapTxt(t,f,FS,col[i].w-6)}),n=Math.max.apply(null,ls.map(function(a){return a.length})),h=n*LH+3;
+    need(h);
+    ls.forEach(function(a,i){a.forEach(function(ln,k){var wd=f.widthOfTextAtSize(ln,FS);page.drawText(ln,{x:col[i].r?x0[i]+col[i].w-wd-3:x0[i]+3,y:y-LH*(k+1)+1.5,size:FS,font:f,color:ink})})});
+    page.drawLine({start:{x:M,y:y-h},end:{x:acc,y:y-h},thickness:.3,color:P.rgb(.8,.82,.86)});y-=h});
+   y-=8});
+  var pgs=doc.getPages();pgs.forEach(function(pg,i){var t='Página '+(i+1)+' de '+pgs.length;pg.drawText(t,{x:W-M-f.widthOfTextAtSize(t,8),y:14,size:8,font:f,color:mute})});
+  dlErr(await window.baixarArquivo('Despesas_duplicadas_'+today()+'.pdf',await doc.save()))
+ }catch(e){err('Não foi possível gerar o PDF: '+(e&&e.message?e.message:e))}
+ b.textContent=o;b.disabled=false};
+
+/* ---------- entrada ---------- */
+$('dpf').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+(function(){var d=$('dpd');
+ ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='var(--navy)'})});
+ d.addEventListener('dragleave',function(){d.style.borderColor=''});
+ d.addEventListener('drop',function(e){e.preventDefault();d.style.borderColor='';addFiles(e.dataTransfer.files)})})();
+$('adb').onclick=function(){$('pum').classList.add('hide');$('pus').classList.add('hide');$('pds').classList.remove('hide')};
+$('adv').onclick=function(){$('pds').classList.add('hide');$('pum').classList.remove('hide')};
+window.DPR={clusters:function(){return CL},rows:function(){return ROWS}};
 })();
 </script>
 
