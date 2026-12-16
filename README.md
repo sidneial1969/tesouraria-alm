@@ -2,7 +2,7 @@
 
 Associação Leste Mato-Grossense da IASD. Feito por Sidnei de Almeida.
 
-Versão 73, atualizada em 15/12/2026 16:00.
+Versão 74, atualizada em 16/12/2026 11:34.
 
 Aplicativo que roda inteiro no navegador. Os arquivos escolhidos (PDF, TXT, Excel) são lidos só no computador de quem usa e não são enviados a lugar nenhum.
 

@@ -157,12 +157,12 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">73</span><br>Atualizado em <span id="upd">15/12/2026 16:00</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">74</span><br>Atualizado em <span id="upd">16/12/2026 11:34</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
 <button class="ghost sdb" id="sdb" type="button" aria-label="Abrir menu">☰ Menu</button>
-<div class="tabs"><button class="ghost" id="tb1" aria-pressed="true">Conciliação bancária</button><button class="ghost" id="tb4" aria-pressed="false">Conciliação caixa fixo</button><button class="ghost" id="tb5" aria-pressed="false">Importação de bancos</button><button class="ghost" id="tb2" aria-pressed="false">Limpar números</button><button class="ghost" id="tb3" aria-pressed="false">Ler QR Code / código de barras</button><button class="ghost" id="tb6" aria-pressed="false">Juntar PDFs das igrejas</button><button class="ghost" id="tb7" aria-pressed="false">Análise de despesas e transferências</button></div>
+<div class="tabs"><button class="ghost" id="tb1" aria-pressed="true">Conciliação bancária</button><button class="ghost" id="tb4" aria-pressed="false">Conciliação caixa fixo</button><button class="ghost" id="tb5" aria-pressed="false">Importação de bancos</button><button class="ghost" id="tb2" aria-pressed="false">Limpar números</button><button class="ghost" id="tb3" aria-pressed="false">Ler QR Code / código de barras</button><button class="ghost" id="tb6" aria-pressed="false">Juntar PDFs das igrejas</button><button class="ghost" id="tb7" aria-pressed="false">Análise de despesas e transferências</button><button class="ghost" id="tb8" aria-pressed="false">Auditoria</button></div>
 <div id="pc">
 <h1>Conciliação bancária ACMS × AASI</h1>
 <p class="lead">Envie os dois arquivos (arraste e solte ou clique para escolher). A conciliação roda no seu navegador e os arquivos não saem do seu computador.</p>
@@ -594,6 +594,48 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 </ul></div>
 </div>
 </section>
+<section id="pu" class="hide">
+<div id="pum">
+<h1>Auditoria</h1>
+<p class="lead">Escolha a ferramenta de auditoria.</p>
+<div class="drops"><button type="button" class="ghost bank" id="aub"><b style="display:block;font-size:16px;margin-bottom:4px">Análise de extratos</b><small style="color:var(--mute)">Junta extratos em uma lista por data, com filtros, comentários do auditor e exportação em Excel ou PDF.</small></button></div>
+</div>
+<div id="pus" class="hide">
+<div class="row" style="margin-top:0"><button type="button" class="ghost back" id="auv">← Voltar</button></div>
+<h1>Análise de extratos</h1>
+<p class="lead">Envie 1 ou 2 extratos (Excel ou PDF, por exemplo dois anos de extrato). O módulo junta tudo em uma lista única, em ordem de data. Use os filtros para olhar só Pix, transferências ou aplicações, escreva o seu comentário ao lado de cada linha e exporte o trabalho em Excel ou PDF.</p>
+<label class="drop" id="xtd"><b>Extratos (1 ou 2 arquivos)</b><small>Arraste aqui ou clique para escolher. Aceita .xlsx, .xls, .pdf e .txt</small><span class="fn" id="xtfn">Nenhum arquivo</span><input type="file" id="xtf" accept=".xlsx,.xls,.csv,.pdf,.txt" multiple></label>
+<div id="xtfl" class="sum" style="margin-top:8px"></div>
+<div id="xter" class="err hide" role="alert"></div>
+<div id="xtrs" class="hide">
+<div class="sum" id="xtsm" style="margin-top:14px"></div>
+<div class="row" style="align-items:flex-end;gap:12px;margin-top:6px">
+<div><label class="lbl" for="xtq" style="margin:0 0 4px">Procurar na descrição</label><input type="text" id="xtq" style="max-width:240px" placeholder="ex.: energia, maria"></div>
+<div><label class="lbl" for="xtd1" style="margin:0 0 4px">De</label><input type="date" id="xtd1" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit"></div>
+<div><label class="lbl" for="xtd2" style="margin:0 0 4px">Até</label><input type="date" id="xtd2" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit"></div>
+<label style="display:flex;gap:6px;align-items:center;padding:9px 0"><input type="checkbox" id="xtcm"> Só com comentário</label>
+<button type="button" class="ghost" id="xtlf">Limpar filtros</button>
+</div>
+<div id="xttot" role="status" style="font-weight:600;margin:12px 0 6px"></div>
+<div class="row" style="align-items:center">
+<button type="button" id="xtxl">Baixar Excel (XLSX)</button>
+<button type="button" id="xtpd">Baixar PDF</button>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="xtxo"> Exportar só as linhas com comentário</label>
+<button type="button" class="ghost" id="xtlc">Limpar comentários</button>
+</div>
+<p class="notes" style="margin:6px 0">A exportação leva a lista como está na tela (com os filtros aplicados) e os seus comentários.</p>
+<div class="wrap" style="margin-top:8px;max-height:640px;overflow:auto"><table><thead><tr><th>Data</th><th>Descrição</th><th>Doc.</th><th class="n">Valor</th><th class="n">Saldo</th><th>Tipo</th><th>Origem</th><th>Comentário do auditor</th></tr></thead><tbody id="xttb"></tbody></table></div>
+<div class="row"><button type="button" class="ghost hide" id="xtmo">Mostrar mais</button></div>
+</div>
+<div class="notes"><b>Como funciona</b><ul>
+<li>Escolha um ou dois arquivos de uma vez, ou arraste um de cada vez. Eles são somados e ordenados por data.</li>
+<li>Se os dois extratos tiverem o mesmo lançamento (por exemplo, períodos que se sobrepõem), ele aparece só uma vez.</li>
+<li>Os lançamentos são classificados pela descrição: Pix (entrada ou saída), transferências, aplicações (aplicação, resgate, rentabilidade, investimento) e outros. Os quadros no alto funcionam como filtro; dá para marcar mais de um.</li>
+<li>Os comentários ficam guardados neste navegador e voltam quando você abre os mesmos extratos de novo. O Excel e o PDF exportados levam os comentários.</li>
+<li>Os arquivos são lidos só no seu computador e não são enviados a ninguém.</li>
+</ul></div>
+</div>
+</section>
 <section id="pq" class="hide">
 <h1>Ler QR Code / código de barras</h1>
 <p class="lead">Cole uma imagem (Ctrl+V), arraste ou escolha um arquivo de imagem (PNG, JPG…) ou PDF. Serve para Pix copia e cola em QR Code, boletos, faturas e outros códigos de barras. O arquivo é lido no seu navegador e não sai do seu computador.</p>
@@ -724,8 +766,8 @@ $('dl').addEventListener('click',function(){
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-function tab(n){$('pc').classList.toggle('hide',n!==1);$('pk').classList.toggle('hide',n!==4);$('pi').classList.toggle('hide',n!==5);$('pn').classList.toggle('hide',n!==2);$('pq').classList.toggle('hide',n!==3);$('pj').classList.toggle('hide',n!==6);$('pa').classList.toggle('hide',n!==7);$('tb7').setAttribute('aria-pressed',n===7);$('tb6').setAttribute('aria-pressed',n===6);$('tb1').setAttribute('aria-pressed',n===1);$('tb4').setAttribute('aria-pressed',n===4);$('tb5').setAttribute('aria-pressed',n===5);$('tb2').setAttribute('aria-pressed',n===2);$('tb3').setAttribute('aria-pressed',n===3)}
-$('tb1').onclick=function(){tab(1)};$('tb4').onclick=function(){tab(4)};$('tb5').onclick=function(){tab(5)};$('tb2').onclick=function(){tab(2)};$('tb3').onclick=function(){tab(3)};$('tb6').onclick=function(){tab(6)};$('tb7').onclick=function(){tab(7)};
+function tab(n){$('pc').classList.toggle('hide',n!==1);$('pk').classList.toggle('hide',n!==4);$('pi').classList.toggle('hide',n!==5);$('pn').classList.toggle('hide',n!==2);$('pq').classList.toggle('hide',n!==3);$('pj').classList.toggle('hide',n!==6);$('pa').classList.toggle('hide',n!==7);$('pu').classList.toggle('hide',n!==8);$('tb8').setAttribute('aria-pressed',n===8);$('tb7').setAttribute('aria-pressed',n===7);$('tb6').setAttribute('aria-pressed',n===6);$('tb1').setAttribute('aria-pressed',n===1);$('tb4').setAttribute('aria-pressed',n===4);$('tb5').setAttribute('aria-pressed',n===5);$('tb2').setAttribute('aria-pressed',n===2);$('tb3').setAttribute('aria-pressed',n===3)}
+$('tb1').onclick=function(){tab(1)};$('tb4').onclick=function(){tab(4)};$('tb5').onclick=function(){tab(5)};$('tb2').onclick=function(){tab(2)};$('tb3').onclick=function(){tab(3)};$('tb6').onclick=function(){tab(6)};$('tb7').onclick=function(){tab(7)};$('tb8').onclick=function(){tab(8)};
 function clean(){var v=$('cin').value.replace(/\D/g,'');$('cout').value=v;var t=v.length;$('ccnt').textContent=t?'('+t+' dígitos)':''}
 $('cin').addEventListener('input',clean);
 $('ccp').onclick=function(){var o=$('cout');o.select();var done=function(){$('ccp').textContent='Copiado!';setTimeout(function(){$('ccp').textContent='Copiar'},1200)};
@@ -1768,12 +1810,13 @@ $('ax').onclick=async function(){
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var IC={bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',imp:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2-2z"/>',pdf:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',an:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+var IC={bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',imp:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2-2z"/>',pdf:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',an:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',aud:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3.5-4"/>'};
 var MOD=[
  {id:'conc',t:'Conciliação',i:'bank',s:['Conciliação bancária','Conciliação caixa fixo'],tb:[1,4]},
  {id:'imp',t:'Importação de bancos',i:'imp',s:['Bradesco','Sicredi'],tb:[5,5]},
  {id:'pdf',t:'PDFs das igrejas',i:'pdf',s:['Juntar e analisar os PDFs','Analisar PDFs já juntados','Comparar com o balancete AASI'],tb:[6,6,6]},
  {id:'ana',t:'Análise de despesas e transferências',i:'an',s:['Pagamento de despesa com aplicação','Aplicação com caixa fixo'],tb:[7,7]},
+ {id:'aud',t:'Auditoria',i:'aud',s:['Análise de extratos'],tb:[8]},
  {id:'fer',t:'Ferramentas',i:'tool',s:['Limpar números','Ler QR Code / código de barras'],tb:[2,3]}
 ];
 var cur={m:'conc',s:0},open={conc:true};
@@ -1787,6 +1830,7 @@ function go(m,j){
   else{if(!vis('pis')){if(vis('pib'))$('ibv').click();$('ibsc').click()}}
  }
  if(m==='pdf')$('sj'+(j+1)).click();
+ if(m==='aud'){if(!vis('pus'))$('aub').click()}
  if(m==='ana'){if(j===0){if(vis('pcs'))$('acv').click();if(!vis('pas'))$('asb').click()}else{if(vis('pas'))$('asv').click();if(!vis('pcs'))$('acb').click()}}
  cur={m:m,s:j};open={};open[m]=true;draw();
  $('shell').classList.remove('drawer');
@@ -1895,6 +1939,276 @@ $('acb').onclick=function(){$('pam').classList.add('hide');$('pcs').classList.re
 $('acv').onclick=function(){$('pcs').classList.add('hide');$('pam').classList.remove('hide')};
 })();
 </script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var FILES=[],ROWS=[],VIEW=[],SHOWN=0,PAGE=500,CAT={},CM={},DUP=0,LSK='tesALM.extratos.comentarios.v1',armed=null,tmr=null;
+var CATS=[['pixin','Pix entrada'],['pixout','Pix saída'],['transf','Transferências'],['aplic','Aplicações'],['outros','Outros']];
+var CL={};CATS.forEach(function(c){CL[c[0]]=c[1]});
+function nrm(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function fmt(c){if(c===null||c===undefined)return '';return (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function err(m){var e=$('xter');e.textContent=m||'';e.classList.toggle('hide',!m)}
+function brd(iso){return iso.slice(8)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+try{var sv=localStorage.getItem(LSK);if(sv)CM=JSON.parse(sv)||{}}catch(e){CM={}}
+function saveCM(){clearTimeout(tmr);tmr=setTimeout(function(){try{localStorage.setItem(LSK,JSON.stringify(CM))}catch(e){}},400)}
+
+/* ---------- classificação ---------- */
+function classify(desc,v){var n=nrm(desc);
+ if(/\bpix\b/.test(n))return v>=0?'pixin':'pixout';
+ if(/aplic|resgat|invest|rentab|rendiment|\bcdb\b|poupan|\bcdi\b|\bfundo/.test(n))return 'aplic';
+ if(/transf|\bted\b|\bdoc\b|\btev\b|titularidade/.test(n))return 'transf';
+ return 'outros'}
+
+/* ---------- números e datas ---------- */
+var AM=/-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}(?!\d)/g;
+function amts(s){var m=String(s).replace(/R\$/g,' ').match(AM)||[];return m.map(function(x){return Math.round(parseFloat(x.replace(/\./g,'').replace(',','.'))*100)})}
+function noAm(s){return String(s).replace(/R\$/g,' ').replace(AM,' ').replace(/\s+/g,' ').trim()}
+function ptNum(v){
+ if(typeof v==='number')return isFinite(v)?Math.round(v*100):null;
+ var s=String(v==null?'':v).replace(/R\$/g,'').replace(/\s/g,'');if(!s)return null;
+ var neg=/^-|^\(.*\)$|-$/.test(s)||/D$/i.test(s);s=s.replace(/[()\-DCdc]/g,'');if(!s)return null;
+ if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ var x=parseFloat(s);if(!isFinite(x))return null;return Math.round(x*100)*(neg?-1:1)}
+function isoOf(y,m,d){y=+y;m=+m;d=+d;if(y<1990||y>2100||m<1||m>12||d<1||d>31)return null;return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
+function dateISO(v){
+ if(v instanceof Date&&!isNaN(v))return isoOf(v.getFullYear(),v.getMonth()+1,v.getDate());
+ if(typeof v==='number'){if(v>20000&&v<80000){var d=new Date(Math.round((v-25569)*86400000));return isoOf(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}return null}
+ var s=String(v==null?'':v).trim(),m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);if(m)return isoOf(m[3],m[2],m[1]);
+ m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return isoOf(m[1],m[2],m[3]);return null}
+function docStr(v){if(v===''||v===null||v===undefined)return '';if(typeof v==='number')return String(Math.round(v));return String(v).trim()}
+
+/* ---------- Excel ---------- */
+function mapHdr(cells){
+ var c=cells.map(function(x){return nrm(x).trim()}),M={};
+ function f(re){for(var i=0;i<c.length;i++)if(c[i]&&re.test(c[i]))return i;return undefined}
+ M.d=f(/^(data|date|dt)\b/);M.desc=f(/descri|historico|lancamento|memo|detalhe/);
+ M.cred=f(/^(credito|entrada|receita)/);M.deb=f(/^(debito|saida|despesa)/);M.val=f(/^(valor|montante|value)/);
+ M.sal=f(/^saldo/);M.doc=f(/^(documento|dcto|docto|doc\b|numero)/);M.dc=f(/^(d\/c|dc|c\/d|natureza|tipo)\b/);
+ if(M.d===undefined||M.desc===undefined)return null;
+ if(M.cred===undefined&&M.deb===undefined&&M.val===undefined)return null;
+ return M}
+function fromMapped(r,M,conta){
+ var iso=dateISO(r[M.d]);if(!iso)return null;
+ var desc=String(r[M.desc]==null?'':r[M.desc]).replace(/\s+/g,' ').trim();
+ if(/^saldo (anterior|atual|final|inicial)/.test(nrm(desc)))return null;
+ var v=null;
+ if(M.cred!==undefined||M.deb!==undefined){var c=M.cred!==undefined?ptNum(r[M.cred]):null,d=M.deb!==undefined?ptNum(r[M.deb]):null;if(c===null&&d===null)return null;v=(c||0)-Math.abs(d||0)}
+ else{v=ptNum(r[M.val]);if(v===null)return null;
+  if(M.dc!==undefined){var t=nrm(r[M.dc]).trim();if(/^(d|deb)/.test(t))v=-Math.abs(v);else if(/^(c|cred)/.test(t))v=Math.abs(v)}}
+ var s=M.sal!==undefined?ptNum(r[M.sal]):null;
+ return {d:iso,desc:desc,doc:M.doc!==undefined?docStr(r[M.doc]):'',v:v,s:s,conta:conta||''}}
+function noHeader(rows){
+ var n=0,cols={};rows.forEach(function(r){for(var j=0;j<r.length;j++){if(dateISO(r[j])&&typeof r[j]!=='number'||(r[j] instanceof Date)){cols[j]=(cols[j]||0)+1}}});
+ var di=-1,best=0;Object.keys(cols).forEach(function(j){if(cols[j]>best){best=cols[j];di=+j}});
+ if(di<0||best<3)return [];
+ var dr=rows.filter(function(r){return dateISO(r[di])});
+ var tc=[],nc=[],w=0;rows.forEach(function(r){w=Math.max(w,r.length)});
+ var desc=-1;for(var j=di+1;j<w&&desc<0;j++){var tx=0;dr.forEach(function(r){if(typeof r[j]==='string'&&r[j].trim()&&ptNum(r[j])===null)tx++});if(tx>=dr.length*0.6)desc=j}
+ if(desc<0)return [];
+ var N=[];for(var k=desc+1;k<w;k++){var has=0,ints=0;dr.forEach(function(r){var x=r[k];if(typeof x==='number'){has++;if(Math.abs(x-Math.round(x))<1e-9)ints++}else if(typeof x==='string'&&/^-?[\d.]+,\d{2}$/.test(x.trim()))has++});if(has>0)N.push({j:k,has:has,ints:ints})}
+ var M={d:di,desc:desc};
+ if(N.length>=4){var q=N.slice(-4);M.doc=q[0].j;M.cred=q[1].j;M.deb=q[2].j;M.sal=q[3].j}
+ else if(N.length===3){if(N[0].ints>=N[0].has*0.9){M.doc=N[0].j;M.val=N[1].j;M.sal=N[2].j}else{M.cred=N[0].j;M.deb=N[1].j;M.sal=N[2].j}}
+ else if(N.length===2){M.val=N[0].j;M.sal=N[1].j}
+ else if(N.length===1){M.val=N[0].j}
+ else return [];
+ var out=[];rows.forEach(function(r){var x=fromMapped(r,M,'');if(x)out.push(x)});return out}
+function parseGrid(rows){
+ var out=[],M=null,conta='';
+ for(var i=0;i<rows.length;i++){var r=rows[i],m=mapHdr(r);if(m){M=m;continue}
+  var f0=String(r[0]==null?'':r[0]),cj=/Conta\s+([\d-]+)\s*$/i.exec(f0);if(cj){conta='Conta '+cj[1];continue}
+  if(!M)continue;var x=fromMapped(r,M,conta);if(x)out.push(x)}
+ return out.length?out:noHeader(rows)}
+function parseWB(wb){var out=[];wb.SheetNames.forEach(function(sn){var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});out=out.concat(parseGrid(rows))});return out}
+
+/* ---------- PDF / texto ---------- */
+var DRX=/^\s*(\d{2})\/(\d{2})\/(\d{4})(?!\d)/;
+function lines(items){var rows={};items.forEach(function(it){if(!it.str)return;var y=Math.round(it.transform[5]/2);(rows[y]=rows[y]||[]).push(it)});
+ return Object.keys(rows).map(Number).sort(function(a,b){return b-a}).map(function(y){return rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(' ').replace(/\s+/g,' ').trim()}).join('\n')}
+async function pdfTextAll(buf){
+ if(!window.pdfjsLib)throw new Error('A biblioteca de PDF não carregou. Recarregue a página.');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+ var pdf=await pdfjsLib.getDocument({data:buf}).promise,t='';
+ try{for(var p=1;p<=pdf.numPages;p++){var pg=await pdf.getPage(p),c=await pg.getTextContent();t+=lines(c.items)+'\n';pg.cleanup()}}finally{await pdf.destroy()}
+ return t}
+function parseText(t){
+ var out=[],cur=null,prev=null,pend=[],last=null,conta='',skip=false;
+ t.split(/\r\n|\n|\r/).forEach(function(raw){
+  var l=raw.replace(/\s+/g,' ').trim();if(!l)return;var n=nrm(l);
+  if(/^saldos? (invest|aplic)/.test(n)){skip=true;cur=null;pend=[];last=null;return}
+  var c1=/Ag:\s*(\d+)\s*\|\s*CC:\s*([\d-]+)/i.exec(l),c2=/-\s*Conta\s+([\d-]+)\s*$/i.exec(l);
+  if(c1)skip=false;
+  if(skip)return;
+  if(c1||c2){var nc=c1?('Ag '+c1[1].replace(/^0+/,'')+' CC '+c1[2].replace(/^0+/,'')):('Conta '+c2[1]);if(nc!==conta){conta=nc;cur=null;prev=null;pend=[];last=null}if(c1)return}
+  if(c2){return}
+  var dm=DRX.exec(l);
+  if(!dm&&/^(data\b|folha|agencia\b|extrato\b|nome do usuario|os dados acima|nao ha lancamentos|cnpj|uniao |ir para extrato)/.test(n)){if(/^ir para extrato/.test(n)){cur=null;pend=[];last=null}return}
+  if(/^(\d{2}\/\d{2}\/\d{4} )?saldo (anterior|inicial)/.test(n)){var a0=amts(l);if(a0.length)prev=a0[a0.length-1];pend=[];last=null;return}
+  if(/^saldo (atual|final|disponivel|do dia)|^total\b|ultimos lancamentos/.test(n)){cur=null;pend=[];last=null;return}
+  var rest=dm?l.slice(dm[0].length):l,a=amts(rest);
+  if(dm)cur=dm[3]+'-'+dm[2]+'-'+dm[1];
+  if(!cur)return;
+  var txt=noAm(rest).replace(/^[-–|]\s*/,'');
+  if(!a.length){if(!txt)return;if(last&&last.amtOnly&&!last.suf){last.desc=(last.desc+' '+txt).trim();last.suf=true}else pend.push(txt);return}
+  var v,s=null;if(a.length>=2){v=a[a.length-2];s=a[a.length-1]}else v=a[0];
+  var tk=txt.split(' ').filter(Boolean),doc='';
+  if(tk.length&&/^\d{3,}$/.test(tk[tk.length-1]))doc=tk.pop();
+  var own=tk.join(' ');
+  if(s!==null&&prev!==null&&prev+v!==s&&prev-v===s)v=-v;
+  if(s!==null)prev=s;
+  var row={d:cur,desc:(pend.join(' ')+' '+own).replace(/\s+/g,' ').trim(),doc:doc,v:v,s:s,conta:conta,amtOnly:!own};
+  pend=[];last=row;if(!/^saldo\b/.test(nrm(row.desc)))out.push(row)});
+ return out.map(function(r){return {d:r.d,desc:r.desc,doc:r.doc,v:r.v,s:r.s,conta:r.conta}})}
+
+/* ---------- carregar arquivos ---------- */
+function readBuf(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error('Não foi possível ler '+f.name))};r.readAsArrayBuffer(f)})}
+function bufText(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1252').decode(buf)}}
+async function loadFile(f){
+ var buf=await readBuf(f),ext=(/\.([a-z0-9]+)$/i.exec(f.name)||[])[1]||'';ext=ext.toLowerCase();var rows;
+ if(ext==='pdf')rows=parseText(await pdfTextAll(buf.slice(0)));
+ else if(ext==='txt')rows=parseText(bufText(buf));
+ else if(ext==='csv'){var wbc=XLSX.read(bufText(buf),{type:'string',raw:true});rows=parseWB(wbc)}
+ else{if(!window.XLSX)throw new Error('A biblioteca de Excel não carregou. Recarregue a página.');rows=parseWB(XLSX.read(buf,{type:'array'}))}
+ return rows}
+async function addFiles(list){
+ err('');var fs=Array.prototype.slice.call(list||[]);if(!fs.length)return;
+ var msgs=[];
+ for(var i=0;i<fs.length;i++){var f=fs[i];
+  if(FILES.some(function(x){return x.name===f.name&&x.size===f.size})){msgs.push(f.name+': já estava na lista.');continue}
+  $('xtfn').textContent='Lendo '+f.name+'…';
+  try{var rows=await loadFile(f);
+   if(!rows.length){msgs.push(f.name+': não encontrei lançamentos neste arquivo. Se for um formato novo, me mande um exemplo para eu ajustar.');continue}
+   if(rows[0].d>rows[rows.length-1].d)rows.reverse();
+   FILES.push({name:f.name,size:f.size,rows:rows})}
+  catch(e){msgs.push(f.name+': '+(e&&e.message?e.message:'não foi possível ler este arquivo.'))}}
+ if(msgs.length)err(msgs.join(' '));
+ rebuild()}
+function rebuild(){
+ var cnt={};FILES.forEach(function(f){f.rows.forEach(function(r){r.k=r.d+'|'+nrm(r.desc)+'|'+r.doc+'|'+r.v+'|'+(r.s===null?'':r.s);(cnt[r.k]=cnt[r.k]||{})[f.name]=((cnt[r.k]||{})[f.name]||0)+1})});
+ var allow={};Object.keys(cnt).forEach(function(k){allow[k]=Math.max.apply(null,Object.keys(cnt[k]).map(function(n){return cnt[k][n]}))});
+ var taken={},tot=0,out=[];
+ FILES.forEach(function(f,fi){f.rows.forEach(function(r,i){tot++;if((taken[r.k]||0)>=allow[r.k])return;taken[r.k]=(taken[r.k]||0)+1;
+  out.push({d:r.d,desc:r.desc,doc:r.doc,v:r.v,s:r.s,conta:r.conta,file:f.name,fi:fi,i:i,k:r.k,nth:taken[r.k]})})});
+ DUP=tot-out.length;
+ out.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:(a.fi-b.fi)||(a.i-b.i)});
+ out.forEach(function(r){r.cat=classify(r.desc,r.v);r.ck=r.k+'#'+r.nth;r.ds=brd(r.d)});
+ ROWS=out;draw()}
+function drawFiles(){
+ var b=$('xtfl');b.textContent='';
+ FILES.forEach(function(f,i){var s=document.createElement('span');s.className='chip';s.textContent=f.name+' · '+f.rows.length+' lançamentos ';
+  var x=document.createElement('button');x.type='button';x.className='ghost';x.textContent='Remover';x.style.cssText='padding:1px 8px;font-size:.8em;margin-left:6px';x.onclick=function(){FILES.splice(i,1);rebuild()};s.appendChild(x);b.appendChild(s)});
+ $('xtfn').textContent=FILES.length?FILES.length+' arquivo(s) carregado(s). Clique ou arraste para adicionar mais.':'Nenhum arquivo';
+ $('xtd').classList.toggle('ready',!!FILES.length)}
+
+/* ---------- filtros e tabela ---------- */
+function passBase(r){
+ var q=nrm($('xtq').value).trim();if(q&&nrm(r.desc).indexOf(q)<0&&r.doc.indexOf(q)<0)return false;
+ var d1=$('xtd1').value,d2=$('xtd2').value;if(d1&&r.d<d1)return false;if(d2&&r.d>d2)return false;
+ if($('xtcm').checked&&!CM[r.ck])return false;return true}
+function draw(){
+ drawFiles();
+ $('xtrs').classList.toggle('hide',!ROWS.length);if(!ROWS.length){return}
+ var base=ROWS.filter(passBase),cc={};CATS.forEach(function(c){cc[c[0]]=0});base.forEach(function(r){cc[r.cat]++});
+ var any=CATS.some(function(c){return CAT[c[0]]});
+ VIEW=base.filter(function(r){return !any||CAT[r.cat]});
+ var sm=$('xtsm');sm.textContent='';
+ function chs(on){return 'cursor:pointer;font:inherit;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid '+(on?'var(--navy)':'var(--line)')+';background:'+(on?'var(--navy)':'var(--panel)')+';color:'+(on?'var(--navy-ink)':'var(--ink)')}
+ var all=document.createElement('button');all.type='button';all.style.cssText=chs(!any);all.setAttribute('aria-pressed',!any?'true':'false');all.textContent='Todos ('+base.length+')';all.onclick=function(){CAT={};SHOWN=0;draw()};sm.appendChild(all);
+ CATS.forEach(function(c){var b=document.createElement('button');b.type='button';b.style.cssText=chs(!!CAT[c[0]]);
+  b.setAttribute('aria-pressed',CAT[c[0]]?'true':'false');b.textContent=c[1]+' ('+cc[c[0]]+')';b.onclick=function(){CAT[c[0]]=!CAT[c[0]];SHOWN=0;draw()};sm.appendChild(b)});
+ var en=0,sa=0,nc=0;VIEW.forEach(function(r){if(r.v>0)en+=r.v;else sa+=r.v;if(CM[r.ck])nc++});
+ var p0=ROWS[0].d,p1=ROWS[ROWS.length-1].d;
+ $('xttot').textContent=VIEW.length+' lançamentos mostrados (de '+ROWS.length+', de '+brd(p0)+' a '+brd(p1)+') · Entradas R$ '+fmt(en)+' · Saídas R$ '+fmt(-sa)+' · '+nc+' com comentário'+(DUP?' · '+DUP+' repetido(s) entre os arquivos contado(s) uma vez':'');
+ SHOWN=Math.min(Math.max(SHOWN,PAGE),VIEW.length);paintRows()}
+function paintRows(){
+ var tb=$('xttb');tb.textContent='';var fr=document.createDocumentFragment();
+ for(var i=0;i<SHOWN;i++){var r=VIEW[i],tr=document.createElement('tr');
+  var td=function(v,cls,css){var d=document.createElement('td');d.textContent=v;if(cls)d.className=cls;if(css)d.style.cssText=css;tr.appendChild(d);return d};
+  td(r.ds);td(r.desc,'','white-space:normal;min-width:260px');td(r.doc);td(fmt(r.v),'n',r.v<0?'color:var(--dffg)':'color:var(--okfg)');td(r.s===null?'':fmt(r.s),'n');
+  td(CL[r.cat]);td(r.file.replace(/\.[a-z0-9]+$/i,'')+(r.conta?' · '+r.conta:''),'','white-space:normal;max-width:180px;font-size:12px;color:var(--mute)');
+  var tc=document.createElement('td'),inp=document.createElement('input');inp.type='text';inp.value=CM[r.ck]||'';inp.setAttribute('aria-label','Comentário do auditor');inp.style.cssText='min-width:280px;max-width:none';
+  (function(r,inp){inp.addEventListener('input',function(){var v=inp.value.trim();if(v)CM[r.ck]=inp.value;else delete CM[r.ck];saveCM();cntCM()})})(r,inp);
+  tc.appendChild(inp);tr.appendChild(tc);fr.appendChild(tr)}
+ tb.appendChild(fr);
+ var mo=$('xtmo');mo.classList.toggle('hide',SHOWN>=VIEW.length);mo.textContent='Mostrar mais ('+(VIEW.length-SHOWN)+' restantes)'}
+function cntCM(){var nc=0;VIEW.forEach(function(r){if(CM[r.ck])nc++});var t=$('xttot').textContent;$('xttot').textContent=t.replace(/\d+ com comentário/,nc+' com comentário')}
+$('xtmo').onclick=function(){SHOWN=Math.min(SHOWN+PAGE,VIEW.length);paintRows()};
+['xtq','xtd1','xtd2'].forEach(function(id){$(id).addEventListener('input',function(){SHOWN=0;draw()})});
+$('xtcm').addEventListener('change',function(){SHOWN=0;draw()});
+$('xtlf').onclick=function(){CAT={};$('xtq').value='';$('xtd1').value='';$('xtd2').value='';$('xtcm').checked=false;SHOWN=0;draw()};
+$('xtlc').onclick=function(){var b=$('xtlc');
+ if(armed){clearTimeout(armed);armed=null;CM={};try{localStorage.removeItem(LSK)}catch(e){}b.textContent='Limpar comentários';SHOWN=0;draw();return}
+ b.textContent='Clique de novo para apagar TODOS os comentários';armed=setTimeout(function(){armed=null;b.textContent='Limpar comentários'},4000)};
+
+/* ---------- exportar ---------- */
+function exportList(){var l=VIEW;if($('xtxo').checked)l=l.filter(function(r){return CM[r.ck]});return l}
+function filtrosTxt(){var p=[];var cs=CATS.filter(function(c){return CAT[c[0]]}).map(function(c){return c[1]});if(cs.length)p.push('Tipos: '+cs.join(', '));
+ var q=$('xtq').value.trim();if(q)p.push('Busca: '+q);var d1=$('xtd1').value,d2=$('xtd2').value;if(d1)p.push('De '+brd(d1));if(d2)p.push('Até '+brd(d2));
+ if($('xtcm').checked)p.push('Só com comentário');if($('xtxo').checked)p.push('Exportando só linhas com comentário');return p.length?p.join(' · '):'Sem filtros (todos os lançamentos)'}
+function dlErr(r){if(r==='erro'||r==='bloqueado')err(r==='bloqueado'?'A plataforma só libera downloads a quem é da organização do dono do artefato. Use a cópia hospedada do aplicativo.':'Não foi possível baixar o arquivo.')}
+$('xtxl').onclick=async function(){
+ var l=exportList();if(!l.length){err('Não há linhas para exportar com os filtros atuais.');return}err('');
+ var a=[['Data','Descrição','Documento','Valor (R$)','Saldo (R$)','Tipo','Arquivo de origem','Conta','Comentário do auditor']];
+ l.forEach(function(r){a.push([r.ds,r.desc,r.doc,r.v/100,r.s===null?'':r.s/100,CL[r.cat],r.file,r.conta,CM[r.ck]||''])});
+ var ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=[{wch:11},{wch:52},{wch:12},{wch:14},{wch:14},{wch:15},{wch:30},{wch:16},{wch:60}];
+ for(var i=1;i<a.length;i++){['D','E'].forEach(function(c){var cl=ws[c+(i+1)];if(cl&&typeof cl.v==='number')cl.z='#,##0.00;[Red]-#,##0.00'})}
+ ws['!autofilter']={ref:'A1:I'+a.length};
+ var en=0,sa=0,nc=0;l.forEach(function(r){if(r.v>0)en+=r.v;else sa+=r.v;if(CM[r.ck])nc++});
+ var rs=[['Análise de extratos - Auditoria'],[''],['Arquivos',FILES.map(function(f){return f.name}).join(' | ')],['Período',brd(l[0].d)+' a '+brd(l[l.length-1].d)],['Filtros',filtrosTxt()],['Lançamentos',l.length],['Entradas (R$)',en/100],['Saídas (R$)',-sa/100],['Linhas com comentário',nc],['Gerado em',today()]];
+ var ws2=XLSX.utils.aoa_to_sheet(rs);ws2['!cols']=[{wch:24},{wch:80}];
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Extrato');XLSX.utils.book_append_sheet(wb,ws2,'Resumo');
+ var buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+ dlErr(await window.baixarArquivo('Analise_de_extratos_'+today()+'.xlsx',new Uint8Array(buf)))};
+function san(s){return String(s==null?'':s).replace(/[^\x20-\x7e\xa0-\xff]/g,'?')}
+function wrapTxt(txt,font,size,maxW){
+ var words=san(txt).split(/\s+/).filter(Boolean),lines=[],cur='';
+ function w(s){return font.widthOfTextAtSize(s,size)}
+ words.forEach(function(wd){
+  while(w(wd)>maxW){var k=wd.length;while(k>1&&w(wd.slice(0,k))>maxW)k--;if(cur){lines.push(cur);cur=''}lines.push(wd.slice(0,k));wd=wd.slice(k)}
+  var t=cur?cur+' '+wd:wd;if(w(t)<=maxW)cur=t;else{if(cur)lines.push(cur);cur=wd}});
+ if(cur)lines.push(cur);return lines.length?lines:['']}
+$('xtpd').onclick=async function(){
+ var l=exportList();if(!l.length){err('Não há linhas para exportar com os filtros atuais.');return}err('');
+ if(!window.PDFLib){err('A biblioteca de PDF não carregou. Recarregue a página.');return}
+ var b=$('xtpd'),o=b.textContent;b.textContent='Gerando PDF…';b.disabled=true;
+ try{
+  var P=PDFLib,doc=await P.PDFDocument.create(),f=await doc.embedFont(P.StandardFonts.Helvetica),fb=await doc.embedFont(P.StandardFonts.HelveticaBold);
+  var W=842,H=595,M=28,FS=7.5,LH=9.2,col=[{t:'Data',w:48},{t:'Descrição',w:232},{t:'Doc.',w:52},{t:'Valor',w:62,r:1},{t:'Saldo',w:62,r:1},{t:'Tipo',w:60},{t:'Comentário do auditor',w:270}];
+  var x0=[],acc=M;col.forEach(function(c){x0.push(acc);acc+=c.w});
+  var ink=P.rgb(.1,.1,.12),mute=P.rgb(.4,.4,.45),navy=P.rgb(.12,.31,.47),red=P.rgb(.72,.1,.1),grn=P.rgb(.05,.45,.2);
+  var page=doc.addPage([W,H]),y=H-M;
+  var en=0,sa=0,nc=0;l.forEach(function(r){if(r.v>0)en+=r.v;else sa+=r.v;if(CM[r.ck])nc++});
+  page.drawText('Análise de extratos - Auditoria',{x:M,y:y-12,size:14,font:fb,color:navy});y-=26;
+  var info=['Arquivos: '+FILES.map(function(x){return x.name}).join(' | '),'Período: '+brd(l[0].d)+' a '+brd(l[l.length-1].d)+'   Lançamentos: '+l.length+'   Entradas: R$ '+fmt(en)+'   Saídas: R$ '+fmt(-sa)+'   Com comentário: '+nc,'Filtros: '+filtrosTxt(),'Gerado em '+today()+' pelo Aplicativos Tesouraria ALM'];
+  info.forEach(function(t){wrapTxt(t,f,8,W-2*M).forEach(function(ln){page.drawText(ln,{x:M,y:y-8,size:8,font:f,color:mute});y-=10.5})});y-=6;
+  function head(){page.drawRectangle({x:M,y:y-14,width:acc-M,height:15,color:navy});
+   col.forEach(function(c,i){var tx=san(c.t),wd=fb.widthOfTextAtSize(tx,8);page.drawText(tx,{x:c.r?x0[i]+c.w-wd-3:x0[i]+3,y:y-10,size:8,font:fb,color:P.rgb(1,1,1)})});y-=16}
+  head();
+  l.forEach(function(r,idx){
+   var cm=CM[r.ck]||'',cells=[r.ds,r.desc,r.doc,fmt(r.v),r.s===null?'':fmt(r.s),CL[r.cat],cm],ls=cells.map(function(t,i){return wrapTxt(t,f,FS,col[i].w-6)}),n=Math.max.apply(null,ls.map(function(a){return a.length})),h=n*LH+4;
+   if(y-h<M+14){page=doc.addPage([W,H]);y=H-M;head()}
+   if(cm)page.drawRectangle({x:M,y:y-h,width:acc-M,height:h,color:P.rgb(1,.96,.78)});else if(idx%2)page.drawRectangle({x:M,y:y-h,width:acc-M,height:h,color:P.rgb(.95,.96,.98)});
+   ls.forEach(function(a,i){a.forEach(function(ln,k){var wd=f.widthOfTextAtSize(ln,FS),colr=i===3?(r.v<0?red:grn):ink;page.drawText(ln,{x:col[i].r?x0[i]+col[i].w-wd-3:x0[i]+3,y:y-LH*(k+1)+1.5,size:FS,font:f,color:colr})})});
+   page.drawLine({start:{x:M,y:y-h},end:{x:acc,y:y-h},thickness:.3,color:P.rgb(.8,.82,.86)});y-=h});
+  var pgs=doc.getPages();pgs.forEach(function(pg,i){var t='Página '+(i+1)+' de '+pgs.length;pg.drawText(t,{x:W-M-f.widthOfTextAtSize(t,8),y:14,size:8,font:f,color:mute})});
+  var bytes=await doc.save();
+  dlErr(await window.baixarArquivo('Analise_de_extratos_'+today()+'.pdf',bytes))
+ }catch(e){err('Não foi possível gerar o PDF: '+(e&&e.message?e.message:e))}
+ b.textContent=o;b.disabled=false};
+
+/* ---------- entrada de arquivos ---------- */
+$('xtf').addEventListener('change',function(e){var fs=e.target.files;addFiles(fs).then(function(){});e.target.value=''});
+(function(){var d=$('xtd');
+ ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='var(--navy)'})});
+ d.addEventListener('dragleave',function(){d.style.borderColor=''});
+ d.addEventListener('drop',function(e){e.preventDefault();d.style.borderColor='';addFiles(e.dataTransfer.files)})})();
+$('aub').onclick=function(){$('pum').classList.add('hide');$('pus').classList.remove('hide')};
+$('auv').onclick=function(){$('pus').classList.add('hide');$('pum').classList.remove('hide')};
+window.XTR={parseText:parseText,parseGrid:parseGrid,classify:classify,rows:function(){return ROWS}};
+})();
+</script>
+
 <script>
 (function(){
 /* Aviso de versão nova: só na cópia hospedada (GitHub Pages). Botão destacado no rodapé da barra lateral; não interrompe o que a pessoa está fazendo. */
