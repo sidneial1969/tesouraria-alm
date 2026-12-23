@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">78</span><br>Atualizado em <span id="upd">23/12/2026 16:54</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">79</span><br>Atualizado em <span id="upd">23/12/2026 17:05</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -446,7 +446,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <div class="wrap"><table style="min-width:1100px"><thead><tr><th>Igreja</th><th>Nome do PDF final</th><th>PDFs</th><th class="n">Saldo MF</th><th class="n">Saldo extrato (E)</th><th class="n">Saldo razão (A)</th><th>Resultado e observações</th><th>Ações</th></tr></thead><tbody id="aptb"></tbody></table></div>
 <div class="notes" style="margin-top:12px"><b>Como funciona</b><ul>
 <li>O saldo final do <b>MF</b> e o do <b>extrato (E)</b> são comparados com o saldo final do <b>razão (A)</b>. Quando o razão tem mais de uma sub-conta (por exemplo Sicredi, com poupança e Sicredinvest), cada saldo precisa bater com uma delas.</li>
-<li>Também confere: mês do período, soma do próprio MF (saldo inicial + entradas − saídas), saldo inicial do MF contra o razão e a conta do nome do arquivo contra a sub-conta do razão.</li>
+<li>Também confere: mês do período, soma do próprio MF (saldo inicial + entradas − saídas), saldo inicial do MF contra o razão. O nome do arquivo MF é usado como está.</li>
 <li>Se faltar algum PDF, o nome final termina com “sem MF”, “sem E” ou “sem A”, e você decide se salva mesmo assim. Só entram no ZIP e na pasta as igrejas OK e as que você aceitar.</li>
 </ul></div>
 </section>
@@ -2633,8 +2633,7 @@ function analyze(c){
  if(usedM&&M.ini!==null&&usedM.ini!==null&&M.contas.length<=1&&M.ini!==usedM.ini)o.push({s:'d',t:'Saldo inicial do MF ('+fmt(M.ini)+') difere do saldo inicial do razão ('+fmt(usedM.ini)+').'});
  if(c.M&&c.A&&c.E&&bl.length>1)bl.forEach(function(b){if(b.fin!==0&&b!==usedM&&b!==usedE)o.push({s:'d',t:'A sub-conta '+b.sub+' do razão (saldo '+fmt(b.fin)+') não tem correspondência no MF nem no extrato.'})});
  if(A&&c.M&&c.M.pn){var pn=c.M.pn;if(A.conta&&pn.conta!==A.conta)o.push({s:'d',t:'A conta contábil do nome ('+pn.conta+') difere da do razão ('+A.conta+').'});
-  if(bl.length){var okSub=bl.some(function(b){return b.sub===pn.sub||b.sub.indexOf(pn.sub)===0||pn.sub.indexOf(b.sub)===0});
-   if(!okSub){var sg=bl.length===1?(A.conta||pn.conta)+' - '+bl[0].sub+' - '+c.n:null;c.sug=sg;o.push({s:'d',t:'A conta do nome do arquivo ('+pn.sub+') não aparece no razão ('+bl.map(function(b){return b.sub}).join(', ')+').'+(sg?' Nome sugerido: '+sg+'.':'')})}}}
+  }
  if(!c.M||!c.M.pn){if(c.M&&!c.M.pn)o.push({s:'d',t:'O nome do arquivo do MF não segue o padrão "1113091 - conta - igreja" ('+c.M.fn+').'})}
  c.status=c.miss.length?'f':(o.some(function(x){return x.s==='d'})?'d':'o')}
 function sfx(c){if(!c.miss.length)return '';return ' sem '+c.miss.join('+')}
