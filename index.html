@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">77</span><br>Atualizado em <span id="upd">23/12/2026 16:47</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">78</span><br>Atualizado em <span id="upd">23/12/2026 16:54</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -488,7 +488,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
   <p class="notes">Saldos: D (devedor) positivo e C (credor) negativo, nas duas colunas.</p>
  </section>
 </section>
-<div class="notes"><b>Como funciona</b>
+<div class="notes" id="jnotes"><b>Como funciona</b>
 <ul>
 <li>O arquivo precisa começar com o número da igreja e a letra, por exemplo 16_c.pdf, 16_m.pdf, 16_o.pdf e 16_r.pdf (também vale 16C.pdf ou “16 C nome.pdf”). Se houver uma palavra entre o número e a letra, como “112 bradesco c.pdf” e “112 bradesco o.pdf”, o módulo trata como outra conta da mesma igreja e gera um PDF separado.</li>
 <li>A ordem da junção é sempre C, M, O, R.</li>
@@ -1775,7 +1775,7 @@ $('jbcp').onclick=function(){var t=JBREP,b=$('jbcp'),o=b.textContent;
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.classList.contains('hide'))cl()})})();
 updBN();
 
-function sub(n){$('jsA').classList.toggle('hide',n!==1);$('jm').classList.toggle('hide',n!==2);$('jb').classList.toggle('hide',n!==3);$('sj1').setAttribute('aria-pressed',n===1);$('sj2').setAttribute('aria-pressed',n===2);$('sj3').setAttribute('aria-pressed',n===3);$('jsD').classList.toggle('hide',n!==4);$('sj4').setAttribute('aria-pressed',n===4);if(n===3){updBN();if(BAL)compareBal()}}
+function sub(n){$('jsA').classList.toggle('hide',n!==1);$('jm').classList.toggle('hide',n!==2);$('jb').classList.toggle('hide',n!==3);$('sj1').setAttribute('aria-pressed',n===1);$('sj2').setAttribute('aria-pressed',n===2);$('sj3').setAttribute('aria-pressed',n===3);$('jsD').classList.toggle('hide',n!==4);var jn=$('jnotes');if(jn)jn.classList.toggle('hide',n===4);$('sj4').setAttribute('aria-pressed',n===4);if(n===3){updBN();if(BAL)compareBal()}}
 $('sj1').onclick=function(){sub(1)};$('sj2').onclick=function(){sub(2)};$('sj3').onclick=function(){sub(3)};$('sj4').onclick=function(){sub(4)};
 })();
 </script>
