@@ -157,7 +157,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 <aside id="sd" aria-label="Módulos">
  <div class="sdbr"><div class="sdlg">ALM</div><div class="sdbt"><b>Aplicativos Tesouraria ALM</b><small>Associação Leste Mato-Grossense da IASD</small></div></div>
  <nav id="sdnav"></nav>
- <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">76</span><br>Atualizado em <span id="upd">16/12/2026 12:04</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
+ <div class="sdft"><div class="sdver">Feito por Sidnei de Almeida<br>Versão <span id="ver">77</span><br>Atualizado em <span id="upd">23/12/2026 16:47</span></div><button id="thm" class="sdfb" type="button" aria-pressed="false" aria-label="Alternar entre tema claro e escuro">☾ Tema escuro</button><button class="sdfb" id="sdrec" type="button" title="Recolher ou expandir a barra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button></div>
 </aside>
 <div id="sdscrim"></div>
 <main>
@@ -402,7 +402,7 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
 </section>
 <section id="pj" class="hide">
 <h1>Juntar PDFs das igrejas</h1>
-<div class="subtabs" role="tablist"><button type="button" class="ghost" id="sj1" aria-pressed="true">Juntar e analisar os PDFs</button><button type="button" class="ghost" id="sj2" aria-pressed="false">Analisar PDFs já juntados</button><button type="button" class="ghost" id="sj3" aria-pressed="false">Comparar com o balancete AASI</button></div>
+<div class="subtabs" role="tablist"><button type="button" class="ghost" id="sj1" aria-pressed="true">Juntar e analisar os PDFs</button><button type="button" class="ghost" id="sj2" aria-pressed="false">Analisar PDFs já juntados</button><button type="button" class="ghost" id="sj3" aria-pressed="false">Comparar com o balancete AASI</button><button type="button" class="ghost" id="sj4" aria-pressed="false">Aplicações: juntar e analisar PDFs</button></div>
 <div id="jsA">
 <p class="lead">Escolha a pasta com os PDFs do mês, ou arraste a pasta (ou os arquivos) para a caixa abaixo. O módulo agrupa pelo número da igreja e junta na ordem C, M, O, R. Os arquivos são lidos no seu navegador e não saem do seu computador.</p>
 <div style="font-weight:700;font-size:1.05em;margin:14px 0 4px">Juntar e analisar os PDFs</div>
@@ -428,6 +428,27 @@ h1.tb-brad{color:#cc092f}h1.tb-sic{color:#2f9e2a}
  </section>
  <div class="excl"><b>Igrejas encontradas</b>
   <div class="wrap" style="margin-top:8px"><table style="min-width:820px"><thead><tr><th>Igreja</th><th>C</th><th>M</th><th>O</th><th>R</th><th>Nome do PDF final</th><th>Situação</th></tr></thead><tbody id="jtb"></tbody></table></div></div>
+</section>
+</div>
+<div id="jsD" class="hide">
+<div style="font-weight:700;font-size:1.05em;margin:14px 0 4px">Aplicações: juntar e analisar PDFs</div>
+<p class="lead">Escolha a pasta com os PDFs das aplicações, ou arraste a pasta (ou os arquivos) para a caixa abaixo. Para cada igreja são 3 PDFs, juntados nesta ordem: <b>MF</b> (Movimento Financeiro, o que começa com 1113091 e dá o nome ao arquivo final), <b>E</b> (extrato da aplicação, ex.: 1_e, 8_e) e <b>A</b> (razão, ex.: 1_a, 8_a). Depois o módulo compara os saldos. Os arquivos são lidos no seu navegador e não saem do seu computador.</p>
+<label class="drop" id="apd"><b>PDFs das aplicações</b><small>Arraste a pasta ou os arquivos aqui, ou clique para escolher arquivos</small><span class="fn" id="apfn">Nenhum arquivo escolhido</span><input type="file" id="apfi" accept=".pdf,application/pdf" multiple></label>
+<div class="row" style="margin-top:0"><button type="button" class="ghost pick" id="appb">Escolher a pasta</button><input type="file" id="appi" webkitdirectory multiple style="display:none"><button type="button" class="ghost hide" id="apcl">Começar de novo</button></div>
+<div id="aper" class="err hide" role="alert"></div>
+<section id="apo" class="hide" aria-live="polite">
+<div id="apsum" class="notes" style="margin-top:12px;font-weight:600"></div>
+<div id="apign" class="notes" style="margin-top:4px"></div>
+<div class="sum" id="apfl" style="margin-top:8px"></div>
+<div class="row" style="align-items:flex-end;gap:12px;margin-top:6px"><div><label class="lbl" for="apq" style="margin:0 0 4px">Procurar igreja ou nome</label><input type="text" id="apq" style="max-width:240px" placeholder="ex.: 8"></div></div>
+<div class="row"><button type="button" id="apzip">Gerar ZIP com os PDFs juntos</button><button type="button" class="ghost" id="apdir">Salvar numa pasta (um a um)</button><button type="button" class="ghost" id="apxl">Baixar relatório (Excel)</button></div>
+<div id="approg" class="notes" style="margin-top:0"></div>
+<div class="wrap"><table style="min-width:1100px"><thead><tr><th>Igreja</th><th>Nome do PDF final</th><th>PDFs</th><th class="n">Saldo MF</th><th class="n">Saldo extrato (E)</th><th class="n">Saldo razão (A)</th><th>Resultado e observações</th><th>Ações</th></tr></thead><tbody id="aptb"></tbody></table></div>
+<div class="notes" style="margin-top:12px"><b>Como funciona</b><ul>
+<li>O saldo final do <b>MF</b> e o do <b>extrato (E)</b> são comparados com o saldo final do <b>razão (A)</b>. Quando o razão tem mais de uma sub-conta (por exemplo Sicredi, com poupança e Sicredinvest), cada saldo precisa bater com uma delas.</li>
+<li>Também confere: mês do período, soma do próprio MF (saldo inicial + entradas − saídas), saldo inicial do MF contra o razão e a conta do nome do arquivo contra a sub-conta do razão.</li>
+<li>Se faltar algum PDF, o nome final termina com “sem MF”, “sem E” ou “sem A”, e você decide se salva mesmo assim. Só entram no ZIP e na pasta as igrejas OK e as que você aceitar.</li>
+</ul></div>
 </section>
 </div>
 <section class="excl hide" id="jm" aria-live="polite">
@@ -1754,8 +1775,8 @@ $('jbcp').onclick=function(){var t=JBREP,b=$('jbcp'),o=b.textContent;
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.classList.contains('hide'))cl()})})();
 updBN();
 
-function sub(n){$('jsA').classList.toggle('hide',n!==1);$('jm').classList.toggle('hide',n!==2);$('jb').classList.toggle('hide',n!==3);$('sj1').setAttribute('aria-pressed',n===1);$('sj2').setAttribute('aria-pressed',n===2);$('sj3').setAttribute('aria-pressed',n===3);if(n===3){updBN();if(BAL)compareBal()}}
-$('sj1').onclick=function(){sub(1)};$('sj2').onclick=function(){sub(2)};$('sj3').onclick=function(){sub(3)};
+function sub(n){$('jsA').classList.toggle('hide',n!==1);$('jm').classList.toggle('hide',n!==2);$('jb').classList.toggle('hide',n!==3);$('sj1').setAttribute('aria-pressed',n===1);$('sj2').setAttribute('aria-pressed',n===2);$('sj3').setAttribute('aria-pressed',n===3);$('jsD').classList.toggle('hide',n!==4);$('sj4').setAttribute('aria-pressed',n===4);if(n===3){updBN();if(BAL)compareBal()}}
+$('sj1').onclick=function(){sub(1)};$('sj2').onclick=function(){sub(2)};$('sj3').onclick=function(){sub(3)};$('sj4').onclick=function(){sub(4)};
 })();
 </script>
 <script>
@@ -1846,7 +1867,7 @@ var IC={bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/
 var MOD=[
  {id:'conc',t:'Conciliação',i:'bank',s:['Conciliação bancária','Conciliação caixa fixo'],tb:[1,4]},
  {id:'imp',t:'Importação de bancos',i:'imp',s:['Bradesco','Sicredi'],tb:[5,5]},
- {id:'pdf',t:'PDFs das igrejas',i:'pdf',s:['Juntar e analisar os PDFs','Analisar PDFs já juntados','Comparar com o balancete AASI'],tb:[6,6,6]},
+ {id:'pdf',t:'PDFs das igrejas',i:'pdf',s:['Juntar e analisar os PDFs','Analisar PDFs já juntados','Comparar com o balancete AASI','Aplicações: juntar e analisar PDFs'],tb:[6,6,6,6]},
  {id:'ana',t:'Análise de despesas e transferências',i:'an',s:['Pagamento de despesa com aplicação','Aplicação com caixa fixo'],tb:[7,7]},
  {id:'aud',t:'Auditoria',i:'aud',s:['Análise de extratos','Análise de despesas duplicadas'],tb:[8,8]},
  {id:'fer',t:'Ferramentas',i:'tool',s:['Limpar números','Ler QR Code / código de barras'],tb:[2,3]}
@@ -2514,6 +2535,210 @@ $('dpf').addEventListener('change',function(e){addFiles(e.target.files);e.target
 $('adb').onclick=function(){$('pum').classList.add('hide');$('pus').classList.add('hide');$('pds').classList.remove('hide')};
 $('adv').onclick=function(){$('pds').classList.add('hide');$('pum').classList.remove('hide')};
 window.DPR={clusters:function(){return CL},rows:function(){return ROWS}};
+})();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var C={},IGN=[],FLT={},busy=false;
+var MES={janeiro:1,fevereiro:2,marco:3,abril:4,maio:5,junho:6,julho:7,agosto:8,setembro:9,outubro:10,novembro:11,dezembro:12};
+function nz(s){return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function fmt(c){if(c===null||c===undefined)return '';return (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function err(m){var e=$('aper');e.textContent=m||'';e.classList.toggle('hide',!m)}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+var AM=/-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}(?!\d)/g;
+function cv(x){return Math.round(parseFloat(String(x).replace(/\./g,'').replace(',','.'))*100)}
+function amts(s){return (String(s).match(AM)||[]).map(cv)}
+function lines(items){var rows={};items.forEach(function(it){if(!it.str)return;var y=Math.round(it.transform[5]/2);(rows[y]=rows[y]||[]).push(it)});
+ return Object.keys(rows).map(Number).sort(function(a,b){return b-a}).map(function(y){return rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(' ').replace(/\s+/g,' ').trim()}).join('\n')}
+async function pdfText(file){
+ if(!window.pdfjsLib)throw new Error('A biblioteca de PDF não carregou. Recarregue a página.');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+ var buf=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise,t='';
+ try{for(var p=1;p<=pdf.numPages;p++){var pg=await pdf.getPage(p),c=await pg.getTextContent();t+=lines(c.items)+'\n';pg.cleanup()}}finally{await pdf.destroy()}
+ return t}
+function typeOf(t){
+ if(/raz[aã]o \(sub-conta\)/i.test(t))return 'A';
+ if(/movimento financeiro/i.test(t))return 'M';
+ if(/valor l[ií]quido|extrato de aplica[cç][aã]o|modalidade:/i.test(t))return 'E';
+ return null}
+/* ---- leitura de cada tipo ---- */
+function parseM(t){
+ var L=t.split('\n').map(function(x){return x.trim()}).filter(Boolean),r={ini:null,ent:null,sai:null,fin:null,mes:null,ano:null,contas:[],igr:null};
+ L.forEach(function(l,i){
+  var p=/Per[ií]odo:\s*(\d{2})\/(\d{4})/i.exec(l);if(p&&!r.mes){r.mes=+p[1];r.ano=+p[2];var nx=L[i+1]||'',g=/^(\d+)\s*-\s*\S/.exec(nx);if(g)r.igr=g[1]}
+  var c=/Conta:\s*(.+?)\s*-\s*R\$/i.exec(l);if(c)r.contas.push(c[1]);
+  var si=/Saldo Inicial\s+(-?[\d.]+,\d{2})/i.exec(l);if(si&&r.ini===null)r.ini=cv(si[1]);
+  if(/^Total\b/i.test(l)){var a=amts(l);if(a.length>=3){r.ent=a[0];r.sai=a[1];r.fin=a[2]}}});
+ if(r.contas.length>1){var tot=0,ok=true;L.forEach(function(l){var si=/Saldo Inicial\s+(-?[\d.]+,\d{2})/i.exec(l);if(si)tot+=cv(si[1])});r.iniTotal=tot}
+ return r}
+function parseA(t){
+ var L=t.split('\n').map(function(x){return x.trim()}).filter(Boolean),r={mes:null,ano:null,conta:null,blocks:[]},st=0,cur=null;
+ L.forEach(function(l){
+  var p=/RAZ[ÃA]O.*?-\s*([A-Za-zÇÃçã]+)\/(\d{4})/i.exec(l);if(p&&!r.mes){r.mes=MES[nz(p[1])]||null;r.ano=+p[2]}
+  var ac=/(?:^|\s)Account:\s*(\d{6,8})\b/i.exec(l);if(ac)r.conta=ac[1];
+  var ct=/^(\d{6,8})\s+Aplica/i.exec(l);if(ct){r.conta=ct[1];st=1;return}
+  var sa=/Sub-Account:\s*(\d{6,})\s*(.*)$/i.exec(l);if(sa){cur={sub:sa[1],nome:sa[2],ini:null,fin:null};st=2;return}
+  if(st===1){var sb=/^(\d{6,})\s+(\S.*)$/.exec(l);if(sb){cur={sub:sb[1],nome:sb[2],ini:null,fin:null};st=2}return}
+  if(st===2){
+   var si=/^Saldo Inicial:?\s*(-?[\d.]+,\d{2})\s*([DC])?/i.exec(l);if(si){cur.ini=cv(si[1])*(/C/i.test(si[2]||'')?-1:1);return}
+   var sf=/^Saldo Final\s+([\d.]+,\d{2})\s+([\d.]+,\d{2})\s+(-?[\d.]+,\d{2})\s*([DC])?/i.exec(l);
+   if(sf){cur.fin=cv(sf[3])*(/C/i.test(sf[4]||'')?-1:1);cur.deb=cv(sf[1]);cur.cred=cv(sf[2]);r.blocks.push(cur);cur=null;st=0}}});
+ return r}
+function parseE(t,mes){
+ var r={kind:null,fin:null,mes:null,ano:null,liq:null};
+ var rows=[];t.split('\n').forEach(function(l){var m=/^\s*(janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+(.*)$/i.exec(l);if(m){var a=amts(m[2]);if(a.length>=4)rows.push({mes:MES[nz(m[1])],a:a})}});
+ if(rows.length){r.kind='Bradesco';var pick=rows.filter(function(x){return x.mes===mes})[0]||rows[rows.length-1];r.mes=pick.mes;r.fin=pick.a[3];r.bruto=pick.a[1];return r}
+ var sa=/Saldo Atual\s+(-?[\d.]+,\d{2})/i.exec(t);
+ if(sa){r.kind='Sicredi';r.fin=cv(sa[1]);var pc=/Per[ií]odo de Consulta:\s*(\d{2})\/(\d{4})/i.exec(t);if(pc){r.mes=+pc[1];r.ano=+pc[2]}var sb=/Saldo Bruto\s+(-?[\d.]+,\d{2})/i.exec(t);if(sb)r.bruto=cv(sb[1]);return r}
+ return r}
+/* ---- carregar ---- */
+function baseOf(n){return String(n||'').split('/').pop().replace(/\.pdf$/i,'').trim()}
+async function addFiles(list){
+ err('');var fs=Array.prototype.slice.call(list||[]).filter(function(f){return /\.pdf$/i.test(f.name)});if(!fs.length){err('Não encontrei PDFs nos arquivos escolhidos.');return}
+ busy=true;
+ for(var i=0;i<fs.length;i++){var f=fs[i];$('apfn').textContent='Lendo '+(i+1)+' de '+fs.length+': '+f.name+'…';
+  try{
+   var t=await pdfText(f),ty=typeOf(t),b=baseOf(f.name),n=null,pn=null;
+   if(!ty){IGN.push(f.name+' (não reconheci o tipo do relatório)');continue}
+   if(ty==='M'){pn=/^(\d{6,8})\s*-\s*(\d+)\s*-\s*(\d+)$/.exec(b);if(pn)n=pn[3];else{var pm=parseM(t);n=pm.igr}}
+   else{var m=/^(\d+)[ _-]+(?:[ae]|raz[aã]o|extrato)\b/i.exec(b)||/^(\d+)\b/.exec(b);if(m)n=m[1]}
+   if(!n){IGN.push(f.name+' (não consegui identificar o número da igreja)');continue}
+   var c=C[n]=C[n]||{n:n,acc:false,useSug:false};
+   if(c[ty]){IGN.push(f.name+' (a igreja '+n+' já tem um PDF '+ty+': '+c[ty].fn+')');continue}
+   var p=ty==='M'?parseM(t):ty==='A'?parseA(t):null;
+   c[ty]={f:f,fn:f.name,text:t,p:p,pn:pn&&{conta:pn[1],sub:pn[2],n:pn[3]}}
+  }catch(e){IGN.push(f.name+' ('+(e&&e.message?e.message:'erro ao ler')+')')}}
+ busy=false;Object.keys(C).forEach(function(k){analyze(C[k])});draw()}
+/* ---- análise ---- */
+function analyze(c){
+ var o=c.obs=[],M=c.M&&c.M.p,A=c.A&&c.A.p,E=null;
+ c.miss=[];if(!c.M)c.miss.push('MF');if(!c.E)c.miss.push('E');if(!c.A)c.miss.push('A');
+ var names={MF:'o Movimento Financeiro (MF, o que começa com 1113091)',E:'o extrato da aplicação (E)',A:'o razão (A)'};
+ c.miss.forEach(function(x){o.push({s:'f',t:'Falta '+names[x]+'.'})});
+ if(c.E){E=c.E.p=parseE(c.E.text,M?M.mes:(A?A.mes:null));if(!E.fin&&E.fin!==0)o.push({s:'d',t:'Não consegui ler o saldo do extrato (E). Confira o arquivo '+c.E.fn+'.'})}
+ c.sM=M?M.fin:null;c.sE=E&&E.fin!==null?E.fin:null;c.blocks=A?A.blocks:[];c.mOK=null;c.eOK=null;c.sug=null;
+ if(c.M&&M&&M.fin===null)o.push({s:'d',t:'Não consegui ler o saldo final do MF (linha Total).'});
+ if(c.A&&A&&!A.blocks.length)o.push({s:'d',t:'Não consegui ler os saldos do razão (A).'});
+ var P=function(x,y){return x&&y&&x!==y};
+ if(M&&A&&P(M.mes,A.mes))o.push({s:'d',t:'Período diferente: MF é '+M.mes+'/'+M.ano+' e o razão é '+A.mes+'/'+A.ano+'.'});
+ if(E&&M&&E.mes&&M.mes&&E.mes!==M.mes)o.push({s:'d',t:'Período diferente: MF é '+M.mes+'/'+M.ano+' e o extrato é '+E.mes+(E.ano?'/'+E.ano:'')+'.'});
+ if(M&&M.fin!==null&&M.ini!==null&&M.ent!==null&&M.contas.length<=1&&M.ini+M.ent+M.sai!==M.fin)o.push({s:'d',t:'O MF não fecha por dentro: saldo inicial '+fmt(M.ini)+' + entradas '+fmt(M.ent)+' + saídas '+fmt(M.sai)+' = '+fmt(M.ini+M.ent+M.sai)+', mas o saldo final é '+fmt(M.fin)+'.'});
+ var bl=c.blocks,usedM=null,usedE=null;
+ function find(v){return bl.filter(function(b){return b.fin===v})}
+ function nearest(v){var best=null;bl.forEach(function(b){if(best===null||Math.abs(b.fin-v)<Math.abs(best.fin-v))best=b});return best}
+ if(bl.length&&c.sM!==null){var f=find(c.sM);if(f.length){c.mOK=true;usedM=f[0]}else{c.mOK=false;var nb=nearest(c.sM);o.push({s:'d',t:'Saldo do MF ('+fmt(c.sM)+') não bate com o razão ('+bl.map(function(b){return b.sub+': '+fmt(b.fin)}).join('; ')+'). Diferença para a sub-conta '+nb.sub+': '+fmt(c.sM-nb.fin)+'.'})}}
+ if(bl.length&&c.sE!==null){var f2=find(c.sE);if(f2.length){c.eOK=true;usedE=f2.filter(function(b){return b!==usedM})[0]||f2[0]}else{c.eOK=false;var nb2=nearest(c.sE);var ex=E.bruto!==undefined&&E.bruto!==null&&find(E.bruto).length?' O saldo bruto do extrato ('+fmt(E.bruto)+') bate com o razão, mas o saldo usado é o líquido/atual.':'';o.push({s:'d',t:'Saldo do extrato ('+fmt(c.sE)+') não bate com o razão ('+bl.map(function(b){return b.sub+': '+fmt(b.fin)}).join('; ')+'). Diferença para a sub-conta '+nb2.sub+': '+fmt(c.sE-nb2.fin)+'.'+ex})}}
+ if(usedM&&M.ini!==null&&usedM.ini!==null&&M.contas.length<=1&&M.ini!==usedM.ini)o.push({s:'d',t:'Saldo inicial do MF ('+fmt(M.ini)+') difere do saldo inicial do razão ('+fmt(usedM.ini)+').'});
+ if(c.M&&c.A&&c.E&&bl.length>1)bl.forEach(function(b){if(b.fin!==0&&b!==usedM&&b!==usedE)o.push({s:'d',t:'A sub-conta '+b.sub+' do razão (saldo '+fmt(b.fin)+') não tem correspondência no MF nem no extrato.'})});
+ if(A&&c.M&&c.M.pn){var pn=c.M.pn;if(A.conta&&pn.conta!==A.conta)o.push({s:'d',t:'A conta contábil do nome ('+pn.conta+') difere da do razão ('+A.conta+').'});
+  if(bl.length){var okSub=bl.some(function(b){return b.sub===pn.sub||b.sub.indexOf(pn.sub)===0||pn.sub.indexOf(b.sub)===0});
+   if(!okSub){var sg=bl.length===1?(A.conta||pn.conta)+' - '+bl[0].sub+' - '+c.n:null;c.sug=sg;o.push({s:'d',t:'A conta do nome do arquivo ('+pn.sub+') não aparece no razão ('+bl.map(function(b){return b.sub}).join(', ')+').'+(sg?' Nome sugerido: '+sg+'.':'')})}}}
+ if(!c.M||!c.M.pn){if(c.M&&!c.M.pn)o.push({s:'d',t:'O nome do arquivo do MF não segue o padrão "1113091 - conta - igreja" ('+c.M.fn+').'})}
+ c.status=c.miss.length?'f':(o.some(function(x){return x.s==='d'})?'d':'o')}
+function sfx(c){if(!c.miss.length)return '';return ' sem '+c.miss.join('+')}
+function nameOf(c){
+ var nm=null;if(c.useSug&&c.sug)nm=c.sug;else if(c.M&&c.M.pn)nm=c.M.pn.conta+' - '+c.M.pn.sub+' - '+c.M.pn.n;
+ else if(c.A&&c.A.p.blocks.length===1)nm=(c.A.p.conta||'1113091')+' - '+c.A.p.blocks[0].sub+' - '+c.n;else nm='Igreja '+c.n;
+ return nm+sfx(c)}
+function inc(c){return c.status==='o'||c.acc}
+/* ---- tela ---- */
+function el(t,css,txt){var e=document.createElement(t);if(css)e.style.cssText=css;if(txt!==undefined)e.textContent=txt;return e}
+function chs(on){return 'cursor:pointer;font:inherit;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid '+(on?'var(--navy)':'var(--line)')+';background:'+(on?'var(--navy)':'var(--panel)')+';color:'+(on?'var(--navy-ink)':'var(--ink)')}
+function lab(c){return c.status==='o'?'OK':c.status==='d'?'Divergência':'Falta PDF'}
+function keys(){return Object.keys(C).sort(function(a,b){return (+a)-(+b)})}
+function draw(){
+ var ks=keys();$('apo').classList.toggle('hide',!ks.length);$('apcl').classList.toggle('hide',!ks.length);
+ $('apfn').textContent=ks.length?ks.length+' igreja(s) lidas. Clique ou arraste para adicionar mais PDFs.':'Nenhum arquivo escolhido';
+ if(!ks.length){return}
+ var cnt={o:0,d:0,f:0,a:0};ks.forEach(function(k){var c=C[k];cnt[c.status]++;if(c.acc&&c.status!=='o')cnt.a++});
+ var nin=ks.filter(function(k){return inc(C[k])}).length;
+ $('apsum').textContent=ks.length+' igreja(s): '+cnt.o+' OK · '+cnt.d+' com divergência · '+cnt.f+' com PDF faltando · '+cnt.a+' aceita(s) por você · '+nin+' pronta(s) para salvar (OK ou aceitas)';
+ $('apign').textContent=IGN.length?'Ignorados: '+IGN.join('; ')+'.':'';
+ var fl=$('apfl');fl.textContent='';var any=FLT.o||FLT.d||FLT.f||FLT.a;
+ function chip(l,on,fn){var b=el('button',chs(on),l);b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.onclick=fn;fl.appendChild(b)}
+ chip('Todas ('+ks.length+')',!any,function(){FLT={};draw()});
+ [['o','OK',cnt.o],['d','Divergência',cnt.d],['f','Falta PDF',cnt.f],['a','Aceitas por você',cnt.a]].forEach(function(x){chip(x[1]+' ('+x[2]+')',!!FLT[x[0]],function(){FLT[x[0]]=!FLT[x[0]];draw()})});
+ var q=nz($('apq').value),tb=$('aptb');tb.textContent='';
+ ks.forEach(function(k){var c=C[k];
+  if(any&&!((FLT.o&&c.status==='o')||(FLT.d&&c.status==='d')||(FLT.f&&c.status==='f')||(FLT.a&&c.acc&&c.status!=='o')))return;
+  if(q&&nz(c.n+' '+nameOf(c)).indexOf(q)<0)return;
+  var tr=document.createElement('tr');
+  tr.appendChild(el('td','font-weight:700',c.n));
+  tr.appendChild(el('td','white-space:normal;min-width:200px',nameOf(c)));
+  tr.appendChild(el('td','white-space:nowrap',['M','E','A'].map(function(x){return (c[x]?'✓ ':'— ')+(x==='M'?'MF':x)}).join('  ')));
+  var cm=function(v,ok){var t=el('td','text-align:right;white-space:nowrap;'+(ok===true?'color:var(--okfg)':ok===false?'color:var(--dffg);font-weight:700':''),v===null||v===undefined?'':fmt(v));return t};
+  tr.appendChild(cm(c.sM,c.mOK));tr.appendChild(cm(c.sE,c.eOK));
+  var ta=el('td','text-align:right;white-space:nowrap');c.blocks.forEach(function(b,i){ta.appendChild(el('div','',(c.blocks.length>1?b.sub+': ':'')+fmt(b.fin)))});tr.appendChild(ta);
+  var to=el('td','white-space:normal;min-width:280px');
+  var bg=c.status==='o'?'background:var(--okbg);color:var(--okfg)':c.status==='d'?'background:var(--dfbg);color:var(--dffg)':'background:var(--nfbg);color:var(--nffg)';
+  to.appendChild(el('span','padding:2px 10px;border-radius:6px;font-weight:700;'+bg,lab(c)+(c.acc&&c.status!=='o'?' — aceito por você':'')));
+  if(c.status==='o')to.appendChild(el('div','margin-top:4px;color:var(--mute);font-size:13px','Saldos do MF, do extrato e do razão conferem.'));
+  c.obs.forEach(function(x){to.appendChild(el('div','margin-top:4px;font-size:13px',x.t))});
+  tr.appendChild(to);
+  var ac=el('td','min-width:190px');
+  function bt(l,cls,fn){var b=el('button','margin:0 6px 6px 0;padding:4px 10px',l);b.type='button';b.className=cls;b.onclick=fn;ac.appendChild(b)}
+  if(c.status!=='o'){
+   if(!c.acc){
+    if(c.sug)bt('Usar nome sugerido e considerar OK','ghost tut',function(){c.useSug=true;c.acc=true;draw()});
+    bt(c.status==='f'?'Salvar mesmo assim ('+sfx(c).trim()+')':'Considerar OK e incluir mesmo assim','ghost tut',function(){c.acc=true;draw()})}
+   else bt('Desfazer','ghost',function(){c.acc=false;c.useSug=false;draw()})}
+  if(inc(c))bt('Baixar este PDF','ghost',function(){one(c)});
+  else ac.appendChild(el('div','color:var(--mute);font-size:12px','aguardando decisão (fora do ZIP)'));
+  tr.appendChild(ac);tb.appendChild(tr)})}
+/* ---- juntar e salvar ---- */
+function safe(n){return n.replace(/[\\/:*?"<>|]/g,'-')+'.pdf'}
+async function merge(c){
+ if(!window.PDFLib)throw new Error('A biblioteca de PDF não carregou. Recarregue a página.');
+ var out=await PDFLib.PDFDocument.create();
+ for(var i=0;i<3;i++){var ty=['M','E','A'][i];if(!c[ty])continue;var src=await PDFLib.PDFDocument.load(await c[ty].f.arrayBuffer(),{ignoreEncryption:true});var pg=await out.copyPages(src,src.getPageIndices());pg.forEach(function(p){out.addPage(p)})}
+ return await out.save()}
+function dlErr(r){if(r==='bloqueado')throw new Error('A plataforma só libera o download deste artefato para membros da organização do dono. Use a versão hospedada.');if(r==='erro')throw new Error('Não foi possível baixar o arquivo neste navegador.')}
+async function one(c){err('');try{var b=await merge(c);dlErr(await window.baixarArquivo(safe(nameOf(c)),b))}catch(e){err(e.message||String(e))}}
+function list(){return keys().map(function(k){return C[k]}).filter(inc)}
+function prog(t){$('approg').textContent=t||''}
+$('apzip').onclick=async function(){
+ err('');var L=list();if(!L.length){err('Nenhuma igreja pronta: só entram as igrejas OK e as que você aceitar.');return}
+ if(!window.JSZip){err('A biblioteca de ZIP não carregou. Recarregue a página.');return}
+ if(busy)return;busy=true;
+ try{var z=new JSZip();for(var i=0;i<L.length;i++){prog('Juntando '+(i+1)+' de '+L.length+'…');z.file(safe(nameOf(L[i])),await merge(L[i]),{compression:'STORE'})}
+  prog('Gerando o ZIP…');dlErr(await window.baixarArquivo('Aplicacoes_PDFs_juntos_'+today()+'.zip',await z.generateAsync({type:'uint8array'})));prog(L.length+' PDF(s) no ZIP.')}
+ catch(e){err(e.message||String(e));prog('')}busy=false};
+if(!window.showDirectoryPicker)$('apdir').classList.add('hide');
+$('apdir').onclick=async function(){
+ err('');var L=list();if(!L.length){err('Nenhuma igreja pronta: só entram as igrejas OK e as que você aceitar.');return}
+ var dir;try{dir=await window.showDirectoryPicker({mode:'readwrite',id:'tesourariaalm'})}catch(e){if(e&&e.name==='AbortError')return;
+  var emb=false;try{emb=window.top!==window.self}catch(x){emb=true}
+  err(emb?'Aqui dentro da página do Claude o navegador bloqueia a gravação direta numa pasta. Abra o aplicativo em https://sidneial1969.github.io/tesouraria-alm/ ou use “Gerar ZIP” / “Baixar este PDF”.':'O navegador não liberou a gravação nesta pasta ('+((e&&e.name)||'erro')+'). Escolha outra pasta ou use “Gerar ZIP”.');return}
+ if(busy)return;busy=true;var n=0;
+ try{for(var i=0;i<L.length;i++){prog('Gravando '+(i+1)+' de '+L.length+': '+nameOf(L[i])+'…');var b=await merge(L[i]),fh=await dir.getFileHandle(safe(nameOf(L[i])),{create:true}),w=await fh.createWritable();await w.write(b);await w.close();n++}
+  prog(n+' PDF(s) salvos na pasta.')}catch(e){err('Erro ao gravar: '+(e&&e.message?e.message:e));prog(n+' salvo(s) antes do erro.')}busy=false};
+$('apxl').onclick=async function(){
+ err('');if(!window.XLSX){err('A biblioteca de Excel não carregou.');return}
+ var a=[['Igreja','Nome do PDF final','PDFs presentes','Saldo MF','Saldo extrato (E)','Saldo razão (A)','Resultado','Aceito pelo usuário','Observações']];
+ keys().forEach(function(k){var c=C[k];a.push([+c.n,nameOf(c),['M','E','A'].filter(function(x){return c[x]}).map(function(x){return x==='M'?'MF':x}).join(' '),c.sM===null?'':c.sM/100,c.sE===null?'':c.sE/100,c.blocks.map(function(b){return (c.blocks.length>1?b.sub+': ':'')+fmt(b.fin)}).join(' | '),lab(c),c.acc?'Sim':'',c.obs.map(function(x){return x.t}).join(' ')])});
+ var ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=[{wch:8},{wch:40},{wch:14},{wch:14},{wch:16},{wch:26},{wch:14},{wch:12},{wch:100}];
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Aplicações');
+ try{dlErr(await window.baixarArquivo('Aplicacoes_analise_'+today()+'.xlsx',new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'}))))}catch(e){err(e.message)}};
+$('apq').addEventListener('input',draw);
+$('apcl').onclick=function(){C={};IGN=[];FLT={};prog('');err('');draw()};
+/* ---- entrada ---- */
+function readEntry(en,out){return new Promise(function(res){
+ if(en.isFile){en.file(function(f){out.push(f);res()},function(){res()})}
+ else if(en.isDirectory){var rd=en.createReader();(function more(){rd.readEntries(function(es){if(!es.length){res();return}Promise.all(es.map(function(x){return readEntry(x,out)})).then(more)},function(){res()})})()}
+ else res()})}
+async function fromDrop(dt){var out=[];
+ if(dt.items&&dt.items.length&&dt.items[0].webkitGetAsEntry){var ens=[];for(var i=0;i<dt.items.length;i++){var e=dt.items[i].webkitGetAsEntry();if(e)ens.push(e)}await Promise.all(ens.map(function(e){return readEntry(e,out)}))}
+ if(!out.length)out=Array.prototype.slice.call(dt.files||[]);return out}
+$('apfi').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+$('appb').onclick=function(){$('appi').click()};
+$('appi').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+(function(){var d=$('apd');
+ ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='var(--navy)'})});
+ d.addEventListener('dragleave',function(){d.style.borderColor=''});
+ d.addEventListener('drop',async function(e){e.preventDefault();d.style.borderColor='';addFiles(await fromDrop(e.dataTransfer))})})();
+window.APL={analyze:analyze,C:function(){return C},nameOf:nameOf,merge:merge};
 })();
 </script>
 
